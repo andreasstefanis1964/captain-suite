@@ -1,0 +1,14 @@
+// Public tag identifiers only. No account credentials.
+export const measurementId='G-40Q2DRZME3'
+export const verification=''
+const copy={
+ el:['Ρυθμίσεις cookies','Να επιτρέπεται η ανάλυση επισκέψεων;','Με τη συγκατάθεσή σας, το Google Analytics 4 χρησιμοποιεί cookies για να μετρά τις επισκέψεις και τις αναζητήσεις διαθεσιμότητας. Μπορείτε να κάνετε κράτηση και χωρίς αυτά. Αλλάζετε την επιλογή σας στο κάτω μέρος της σελίδας.','Απόρριψη','Αποδοχή','Περισσότερα για τα δεδομένα','Ένα προσωρινό αναγνωριστικό στη διεύθυνση της Roompanda συνδέει την πηγή της επίσκεψης με την κράτηση και την αξία της, εφόσον αποδεχτείτε τα στατιστικά και εκεί. Η Google λαμβάνει στοιχεία για τη συσκευή, τη γλώσσα και τη σελίδα, καθώς και τον αριθμό ατόμων και διανυκτερεύσεων στην αναζήτηση. Δεν ενεργοποιούμε διαφημιστική εξατομίκευση. Η επιλογή σας αποθηκεύεται για 180 ημέρες.','Απόρρητο Google'],
+ en:['Cookie settings','Allow visitor analytics?','With your consent, Google Analytics 4 uses cookies to measure visits and availability searches. You can book without these cookies. Change your choice at any time in the footer.','Reject','Accept','About the data','A temporary identifier in the Roompanda URL links your visit source to the booking and its value if you also accept analytics there. Google receives device, language and page information as well as the number of guests and nights searched. Ad personalisation is disabled. Your choice is saved for 180 days.','Google privacy policy'],
+ de:['Cookie-Einstellungen','Besucherstatistiken zulassen?','Mit Ihrer Einwilligung verwendet Google Analytics 4 Cookies, um Besuche und Verfügbarkeitsanfragen zu messen. Sie können auch ohne diese Cookies buchen. Ihre Auswahl lässt sich jederzeit im Fußbereich ändern.','Ablehnen','Akzeptieren','Informationen zu den Daten','Eine temporäre Kennung in der Roompanda-URL verknüpft die Herkunft Ihres Besuchs mit der Buchung und ihrem Wert, wenn Sie auch dort der Analyse zustimmen. Google erhält Angaben zu Gerät, Sprache und Seite sowie zur Anzahl der Gäste und Nächte bei einer Suche. Personalisierte Werbung ist deaktiviert. Ihre Auswahl wird 180 Tage gespeichert.','Google-Datenschutz']
+}
+export function controls(lang){
+ if(!/^G-[A-Z0-9]+$/.test(measurementId))return ''
+ const [label,title,body,no,yes,details,more,privacy]=copy[lang]
+ return `<div class="cookie-settings"><button id="manage-consent" aria-controls="consent-box">${label}</button></div>
+ <aside id="consent-box" data-tag="${measurementId}" aria-labelledby="consent-title" hidden><h2 id="consent-title">${title}</h2><p>${body}</p><details><summary>${details}</summary><p>${more} <a rel="noopener noreferrer" href="https://policies.google.com/privacy?hl=${lang}" target="_blank">${privacy}</a></p></details><div><button id="reject-stats">${no}</button><button id="accept-stats">${yes}</button></div></aside>`
+}

@@ -1,0 +1,25 @@
+import {createServer} from 'node:http'
+import {readFileSync} from 'node:fs'
+import {extname} from 'node:path'
+import {render} from './src/worker.js'
+process.chdir(import.meta.dirname)
+const types={'.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.css':'text/css','.js':'text/javascript'}
+createServer((req,res)=>{
+ const path=new URL(req.url,'http://localhost').pathname
+ if(path==='/')return res.writeHead(302,{Location:'/el/'}).end()
+ const match=path.match(/^\/(el|en|de)(?:\/(family|longStay|business))?\/?$/)
+ if(match){
+  const [,lang,route]=match
+  const {result}=JSON.parse(readFileSync('preview-data/'+lang+'.json'))
+  const html=render(lang,route,result.suite||{},result)
+  return res.writeHead(200,{'Content-Type':'text/html;charset=utf-8'}).end(html)
+ }
+ const type=types[extname(path)]
+ if(type && /^\/[a-zA-Z0-9_/-]+\.[a-z0-9]+$/.test(path)){
+  try{
+   const file=readFileSync('public'+path)
+   return res.writeHead(200,{'Content-Type':type}).end(file)
+  }catch{}
+ }
+ res.writeHead(404).end()
+}).listen(4187,'127.0.0.1')
