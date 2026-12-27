@@ -47,6 +47,14 @@ function people(){
 }
 function validAges(){const x=all('.panel select').find(el=>!el.value);if(x){toggle(true);x.reportValidity();return false}return true}
 people();dates()
+for(const link of all('.offers a[data-in]')){
+ link.onclick=()=>{
+  a.value=link.dataset.in
+  b.value=link.dataset.out
+  dates()
+  guests.focus({preventScroll:true})
+ }
+}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);$('.lang').open=false;$('nav').classList.remove('open')}})
 f.onsubmit=e=>{if(!validAges()){e.preventDefault();return}}
 const choices=all('.switches button'),sections=all('.destinations')
@@ -94,7 +102,7 @@ if(channels.has(via)){
   if(url.origin===location.origin){url.searchParams.set('via',via);a.href=url.href}
  }
 }
-$('.benefits a').addEventListener('click',()=>{$('#parking').open=true})
+$('.benefits a[href="#parking"]').addEventListener('click',()=>{$('#parking').open=true})
 
 // Basic consent mode. No Google Analytics script or pings before opt-in.
 function configureStats(box){
@@ -130,6 +138,9 @@ function configureStats(box){
   script.async=true
   script.src='https://www.googletagmanager.com/gtag/js?id='+id
   document.head.appendChild(script)
+  for(const link of all('a[data-contact]'))link.addEventListener('click',()=>{
+   if(active)gtag('event','whatsapp_click',{language:lang,placement:link.dataset.contact,transport_type:'beacon'})
+  })
   f.addEventListener('submit',e=>{
    if(active&&!e.defaultPrevented)gtag('event','roompanda_search',{language:lang,guest_count:adults+ages.length,nights:(b.valueAsNumber-a.valueAsNumber)/86400000,transport_type:'beacon'})
   })

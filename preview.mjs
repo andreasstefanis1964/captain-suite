@@ -7,7 +7,7 @@ const types={'.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','
 createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname
  if(path==='/')return res.writeHead(302,{Location:'/el/'}).end()
- const match=path.match(/^\/(el|en|de)(?:\/(family|longStay|business))?\/?$/)
+ const match=path.match(/^\/(el|en|de)(?:\/(family|longStay|business|brueckentage-2027))?\/?$/)
  if(match){
   const [,lang,route]=match
   const {result}=JSON.parse(readFileSync('preview-data/'+lang+'.json'))
@@ -22,4 +22,4 @@ createServer((req,res)=>{
   }catch{}
  }
  res.writeHead(404).end()
-}).listen(4187,'127.0.0.1')
+}).listen(Number(process.env.PORT || 4187),'127.0.0.1')
