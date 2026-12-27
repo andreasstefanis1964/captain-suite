@@ -9,7 +9,7 @@ process.chdir(import.meta.dirname)
 const dir=mkdtempSync(join(tmpdir(),'captain-release-'))
 let entry=readFileSync('src/worker.js','utf8')
 const files={}
-for(const [file,type] of [['style.css','text/css'],['client.js','text/javascript'],['leaflet.js','text/javascript'],['leaflet.css','text/css']]){
+for(const [file,type] of [['style.css','text/css'],['whatsapp.css','text/css'],['client.js','text/javascript'],['leaflet.js','text/javascript'],['leaflet.css','text/css']]){
  const body=asset(file)
  const id=createHash('sha256').update(body).digest('hex').slice(0,12)
  const path='/ui/'+id+'/'+file

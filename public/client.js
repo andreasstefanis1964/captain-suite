@@ -238,3 +238,36 @@ function configureStats(box){
  else if(choice()!=='no')box.hidden=false
 }
 if($('#consent-box'))configureStats($('#consent-box'))
+
+const weather=$('.weather')
+if(weather){
+ const clock=new Intl.DateTimeFormat(lang,{timeZone:'Europe/Athens',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+ const conditions=weather.dataset.conditions.split('|')
+ const times=weather.querySelectorAll('time')
+ let busy=false,last=0
+ async function refreshWeather(){
+  if(document.hidden||busy||Date.now()-last<60000)return
+  busy=true
+  try{
+   const response=await fetch('/weather.json',{signal:AbortSignal.timeout(7000)})
+   if(!response.ok)throw Error()
+   const w=await response.json()
+   const icons=[w.night?'☾':'☀',w.night?'☾':'🌤',w.night?'☁':'⛅','☁','🌫','🌧','⛈','❄','🌨']
+   weather.querySelector('[aria-hidden]').textContent=icons[w.index]
+   weather.querySelector('strong').textContent=w.temp+' °C'
+   weather.querySelector('.sky').textContent=conditions[w.index]
+   weather.querySelector('.wind').textContent=w.wind+' km/h'
+   weather.querySelector('.humidity').textContent=w.humidity+'%'
+   ;[w.hour,w.updated].forEach((value,i)=>{
+    times[i].dateTime=new Date(value).toISOString()
+    times[i].textContent=clock.format(value)
+   })
+   last=Date.now()
+   weather.hidden=false
+  }catch{weather.hidden=true}
+  finally{busy=false}
+ }
+ refreshWeather()
+ setInterval(refreshWeather,300000)
+ document.addEventListener('visibilitychange',refreshWeather)
+}

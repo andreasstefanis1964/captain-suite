@@ -1,3 +1,4 @@
+import {weatherResponse} from './src/weather.js'
 import {asset} from './assets.mjs'
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
@@ -5,8 +6,12 @@ import {extname} from 'node:path'
 import {render} from './src/worker.js'
 process.chdir(import.meta.dirname)
 const types={'.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.css':'text/css','.js':'text/javascript'}
-createServer((req,res)=>{
+createServer(async(req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname
+ if(path==='/weather.json'){
+  const r=await weatherResponse()
+  return res.writeHead(r.status,Object.fromEntries(r.headers)).end(await r.text())
+ }
  if(path==='/')return res.writeHead(302,{Location:'/el/'}).end()
  const match=path.match(/^\/(el|en|de)(?:\/(family|longStay|business|brueckentage-2027))?\/?$/)
  if(match){

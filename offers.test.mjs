@@ -42,3 +42,14 @@ test('Each offer has localized copy, an existing photo and matching dates',()=>{
  }
  assert.equal(translations.size,21)
 })
+test('One floating WhatsApp contact per page, with localized text and separate voice number',()=>{
+ for(const lang of ['el','de','en']){
+  for(const route of ['',campaign,'family','business','longStay']){
+   const html=render(lang,route)
+   assert.equal(html.match(/class="cs-whatsapp"/g)?.length,1)
+   assert.ok(html.includes('/whatsapp.css'))
+   assert.equal(html.match(/https:\/\/wa.me\/491739541407\?text=/g)?.length,3)
+   assert.ok(html.includes('tel:+306976713377'))
+  }
+ }
+})
