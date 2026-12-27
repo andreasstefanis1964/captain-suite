@@ -20,7 +20,7 @@ export function secure(response,head=false,legacy=false){
   "script-src-attr 'none'",
   legacy?"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com":"style-src 'self'",
   legacy?"font-src 'self' https://fonts.gstatic.com":"font-src 'self'",
-  "img-src 'self' https://cdn.sanity.io/images/cidc8mlq/production/"+endpoints,
+  "img-src 'self' https://tile.openstreetmap.org https://cdn.sanity.io/images/cidc8mlq/production/"+endpoints,
   "frame-src https://www.google.com/maps/embed",
   "connect-src 'self'"+endpoints, "upgrade-insecure-requests"
  ]

@@ -1,4 +1,5 @@
-// Bundle the two updated UI files while retaining the existing Cloudflare assets.
+import {asset} from './assets.mjs'
+// Bundle the UI files while retaining the existing Cloudflare assets.
 import {readFileSync,mkdtempSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
@@ -8,8 +9,8 @@ process.chdir(import.meta.dirname)
 const dir=mkdtempSync(join(tmpdir(),'captain-release-'))
 let entry=readFileSync('src/worker.js','utf8')
 const files={}
-for(const [file,type] of [['style.css','text/css'],['client.js','text/javascript']]){
- const body=readFileSync('public/'+file,'utf8')
+for(const [file,type] of [['style.css','text/css'],['client.js','text/javascript'],['leaflet.js','text/javascript'],['leaflet.css','text/css']]){
+ const body=asset(file)
  const id=createHash('sha256').update(body).digest('hex').slice(0,12)
  const path='/ui/'+id+'/'+file
  if(!entry.includes('/'+file+'?v=offers1'))throw Error('Missing reference to '+file)

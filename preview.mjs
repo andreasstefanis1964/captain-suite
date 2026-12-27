@@ -1,3 +1,4 @@
+import {asset} from './assets.mjs'
 import {createServer} from 'node:http'
 import {readFileSync} from 'node:fs'
 import {extname} from 'node:path'
@@ -17,7 +18,7 @@ createServer((req,res)=>{
  const type=types[extname(path)]
  if(type && /^\/[a-zA-Z0-9_/-]+\.[a-z0-9]+$/.test(path)){
   try{
-   const file=readFileSync('public'+path)
+   const file=asset(path.slice(1))
    return res.writeHead(200,{'Content-Type':type}).end(file)
   }catch{}
  }

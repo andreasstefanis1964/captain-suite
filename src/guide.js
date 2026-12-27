@@ -1,3 +1,4 @@
+import {pins,mapText} from './map-data.js'
 const labels={
 el:['Οδηγός','Από τη γειτονιά στη θάλασσα','Νέα Σμύρνη','Αθήνα','Αττική & παραλίες','με τα πόδια','οδικώς','Διαδρομή','Περισσότεροι προορισμοί','Λιγότεροι προορισμοί','Οι αποστάσεις από τη σουίτα είναι ενδεικτικές. Στους πεζόδρομους και τους αρχαιολογικούς χώρους η οδική διαδρομή τελειώνει κοντά στον προορισμό.','χλμ.','Η Νέα Σμύρνη πήρε το όνομά της από τους πρόσφυγες της Σμύρνης που εγκαταστάθηκαν εδώ τη δεκαετία του 1920. Σήμερα η ζωή της γειτονιάς απλώνεται γύρω από την πλατεία, από τους πρωινούς πάγκους της λαϊκής μέχρι τα βραδινά τραπέζια στα καφέ.','Ακολουθήστε τη Διονυσίου Αρεοπαγίτου από το Μουσείο Ακρόπολης έως το Ηρώδειο. Για μια δεύτερη βόλτα, ξεκινήστε από το Σύνταγμα και κατηφορίστε την Ερμού ως το Μοναστηράκι.','Για μια σύντομη βουτιά επιλέξτε τον Άλιμο. Για ολοήμερη εκδρομή, ακολουθήστε την παραλιακή προς τη Βουλιαγμένη και συνεχίστε στο Σούνιο. Ο Σχινιάς βρίσκεται στη βορειοανατολική Αττική, σε διαφορετική διαδρομή.'],
 en:['Explore','From the neighbourhood to the sea','Nea Smyrni','Athens','Attica & beaches','on foot','by car','Directions','More places','Show fewer','Distances from the suite are approximate. For pedestrian areas and archaeological sites, driving distances are to a nearby access point.','km','Nea Smyrni takes its name from the refugees from Smyrna who settled here in the 1920s. Life still revolves around the square, from morning visits to the weekly market to late evenings at pavement cafés.','Follow Dionysiou Areopagitou from the Acropolis Museum to the Odeon of Herodes Atticus. For a second walk, start at Syntagma and head down Ermou Street to Monastiraki.','For a quick swim, head to Alimos. For a full day out, follow the coastal road to Vouliagmeni and continue to Cape Sounion. Schinias lies on a separate route in northeastern Attica.'],
@@ -35,24 +36,36 @@ export function guide(l,data){
   if(region?.intro)t[12+i]=escapeText(region.intro)
   if(!Array.isArray(data?.places))return originals[i].map(item=>{
    const [name,copy]=item[n].split('|')
-   return {name,copy,meters:Math.round(item[1]*1000),walking:i===0,target:item[2],photo:'/img/guide/'+item[0]+'.webp'}
+   return {id:item[0],name,copy,meters:Math.round(item[1]*1000),walking:i===0,target:item[2],photo:'/img/guide/'+item[0]+'.webp'}
   })
   return data.places.filter(p=>p.category===category&&p.name).map(p=>{
    const id=p._id.replace(/^guide-/,'')
    const fallback=originals.flat().some(row=>row[0]===id)?'/img/guide/'+id+'.webp':'/img/17.webp'
    const photo=p.photo?.startsWith('https://cdn.sanity.io/images/cidc8mlq/production/')?p.photo+'?w=900&fit=max&auto=format':fallback
-   return {...p,photo,fallback,walking:p.walking??i===0}
+   return {...p,id,photo,fallback,walking:p.walking??i===0}
   })
  })
- return `<section class="explore" id="guide"><small>${t[0]}</small><h2>${t[1]}</h2>
+ const m=mapText[l]
+ return `<section class="explore" id="guide"><small>${t[0]}</small><h2>${m[0]}</h2>
+ <div class="guide-tools">
  <div class="switches" hidden>${groups.map((_,i)=>`<button aria-controls="places-${i}" aria-pressed="${!i}">${t[i+2]}</button>`).join('')}</div>
+ <select hidden id="activity" aria-label="${m[2]}">${['all','walk','culture','sea','food','transport'].map((key,i)=>`<option value="${key}">${m[i+2]}</option>`).join('')}</select></div>
+ <div class="guide-layout">
+ <div class="atlas" hidden>
+ <div id="atlas" role="region" aria-label="${m[1]}" data-plus="${m[11]}" data-minus="${m[12]}"></div>
+ <button class="overview" type="button">${m[8]}</button>
+ <p hidden role="status">${m[10]}</p>
+ </div>
+ <div class="guide-list">
  ${groups.map((places,i)=>`<section id="places-${i}" class="destinations"><h3>${t[2+i]}</h3><p>${t[12+i]}</p>
  <div class="places">${places.map(item=>{
- const name=escapeText(item.name),copy=escapeText(item.copy),m=item.meters
- const dist=m<1000?Math.round(m)+' m':(m/1000).toLocaleString(l)+' '+t[11]
- const badge=Number.isFinite(m)&&m>=0?`<span>≈ ${dist} · ${t[item.walking?5:6]}</span>`:''
+ const name=escapeText(item.name),copy=escapeText(item.copy),meters=item.meters
+ const dist=meters<1000?Math.round(meters)+' m':(meters/1000).toLocaleString(l)+' '+t[11]
+ const badge=Number.isFinite(meters)&&meters>=0?`<span>≈ ${dist} · ${t[item.walking?5:6]}</span>`:''
  const url='https://www.google.com/maps/dir/?api=1&amp;origin=37.9433427,23.7205627&amp;destination='+encodeURIComponent(item.target||item.name)+'&amp;travelmode='+(item.walking?'walking':'driving')
- return `<article><div><img src="${escapeText(item.photo)}" data-local="${item.fallback||item.photo}" alt="${name}" loading="lazy" decoding="async">${badge}</div><h4>${name}</h4><p>${copy}</p><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${t[7]} — ${name}">${t[7]} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>`
- }).join('')}</div>${places.length>3?`<button hidden class="expand" data-less="${t[9]}" data-more="${t[8]}" aria-expanded="false">${t[8]}</button>`:''}</section>`).join('')}
+ const [lat,lon,tags]=pins[item.id]||['','','']
+ return `<article data-point="${lat},${lon}" data-tags="${tags}"><div><img src="${escapeText(item.photo)}" data-local="${item.fallback||item.photo}" alt="${name}" loading="lazy" decoding="async">${badge}</div><h4>${name}</h4><p>${copy}</p><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${t[7]} — ${name}">${t[7]} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" class="locate" hidden aria-label="${m[9]} · ${name}">${m[9]}</button></article>`
+ }).join('')}</div></section>`).join('')}
+ </div></div>
  <p class="note">${t[10]} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> · OSRM</p></section>`
 }

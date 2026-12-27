@@ -1,0 +1,1 @@
+{"name":"captain-suite","private":true,"type":"module","scripts":{"test":"node --test","preview":"node preview.mjs","build":"node build-worker.mjs"},"dependencies":{"leaflet":"1.9.4"}}

@@ -8,7 +8,7 @@ Quellstand von [captain-suite.com](https://captain-suite.com/el/) vom 26. Dezemb
 
 ## Lokale Vorschau
 
-Mit Node.js 22.12 oder neuer im Projektordner `node preview.mjs` starten.
+Mit Node.js 22.12 oder neuer im Projektordner zuerst `npm ci` ausführen und dann `node preview.mjs` starten.
 Die Vorschau ist auf [Griechisch](http://127.0.0.1:4187/el/), [Deutsch](http://127.0.0.1:4187/de/) und [Englisch](http://127.0.0.1:4187/en/) verfügbar.
 Für externe Bilder wird eine Internetverbindung benötigt.
 

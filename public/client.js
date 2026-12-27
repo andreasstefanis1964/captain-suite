@@ -57,31 +57,107 @@ for(const link of all('.offers a[data-in]')){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);$('.lang').open=false;$('nav').classList.remove('open')}})
 f.onsubmit=e=>{if(!validAges()){e.preventDefault();return}}
-const choices=all('.switches button'),sections=all('.destinations')
-$('.switches').hidden=false
-function chooseGuide(i){
- sections.forEach((s,j)=>{s.hidden=i!==j;choices[j].setAttribute('aria-pressed',String(i===j))})
+{
+ const areas=all('.switches button'),sections=all('.destinations'),filter=$('#activity')
+ const box=$('.atlas'),canvas=$('#atlas'),home=[37.9433427,23.7205627]
+ let active=0,points=[],map,layer
+ $('.switches').hidden=filter.hidden=false
+ function update(){
+  const cards=[...sections[active].querySelectorAll('article')]
+  const matches=(card,value)=>value==='all'||card.dataset.tags.split(' ').includes(value)
+  for(const opt of filter.options)opt.disabled=!cards.some(c=>matches(c,opt.value))
+  cards.forEach(c=>c.hidden=!matches(c,filter.value))
+  points=cards.filter(c=>!c.hidden&&c.dataset.point!==',').map((card,i)=>{
+   const btn=card.querySelector('.locate'),coords=card.dataset.point.split(',').map(Number)
+   const point={card,coords,name:card.querySelector('h4').textContent,num:i+1}
+   btn.hidden=!map
+   btn.dataset.num=point.num
+   btn.onclick=()=>{
+    box.scrollIntoView({block:'center'})
+    map.setView(coords,16,{animate:false})
+    show(point)
+   }
+   return point
+  })
+  if(map)overview()
+ }
+ function choose(i){
+  active=i
+  sections.forEach((s,j)=>{
+   s.hidden=i!==j
+   s.querySelector('h3').hidden=true
+   areas[j].setAttribute('aria-pressed',String(i===j))
+  })
+  filter.value='all'
+  update()
+ }
+ function show({card,coords,name}){
+  const content=document.createElement('div')
+  const title=document.createElement('strong')
+  title.textContent=name
+  content.append(title,card.querySelector('a').cloneNode(true))
+  L.popup({offset:[0,-15],maxWidth:215}).setLatLng(coords).setContent(content).openOn(map)
+ }
+ function fit(coords){
+  map.closePopup()
+  map.fitBounds(coords,{paddingTopLeft:[45,80],paddingBottomRight:[45,45],maxZoom:17,animate:false})
+ }
+ function overview(){
+  fit([home,...points.map(p=>p.coords)])
+  draw()
+ }
+ function pin(coords,label,text,kind){
+  const icon=L.divIcon({className:'atlas-pin '+kind,html:text,iconSize:[32,32]})
+  const marker=L.marker(coords,{icon,title:label}).addTo(layer)
+  marker.getElement().setAttribute('aria-label',label)
+  return marker
+ }
+ function draw(){
+  layer.clearLayers()
+  const suite={coords:home,name:"Captain’s Suite"}
+  const groups=[]
+  for(const point of [suite,...points]){
+   const pixel=map.latLngToLayerPoint(point.coords)
+   const group=groups.find(g=>g.pixel.distanceTo(pixel)<36)
+   if(group)group.items.push(point)
+   else groups.push({pixel,items:[point]})
+  }
+  for(const {items} of groups){
+   const first=items[0]
+   if(items.length===1&&first===suite)pin(home,suite.name,'⚓','suite-pin').bindPopup(suite.name)
+   else if(items.length===1)pin(first.coords,first.name,String(first.num),'').on('click',()=>show(first))
+   else pin(first.coords,items.map(p=>p.name).join(', '),'×'+items.length,first===suite?'suite-pin':'group-pin')
+    .on('click',()=>fit(items.map(p=>p.coords)))
+  }
+ }
+ function init(){
+  box.hidden=false
+  const status=box.querySelector('p')
+  if(!window.L){
+   canvas.hidden=$('.overview').hidden=true
+   status.hidden=false
+   return
+  }
+  map=L.map(canvas,{zoomControl:false,scrollWheelZoom:false,maxZoom:19})
+  layer=L.layerGroup().addTo(map)
+  L.control.zoom({zoomInTitle:canvas.dataset.plus,zoomOutTitle:canvas.dataset.minus}).addTo(map)
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+   maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+  }).on('tileerror',()=>status.hidden=false).on('tileload',()=>status.hidden=true).addTo(map)
+  $('.overview').onclick=overview
+  update()
+  map.on('zoomend',draw)
+ }
+ areas.forEach((btn,i)=>btn.onclick=()=>choose(i))
+ filter.onchange=update
+ choose(0)
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();init()}
+  },{rootMargin:'250px'})
+  observer.observe($('#guide'))
+ }else init()
 }
-choices.forEach((x,i)=>x.onclick=()=>chooseGuide(i))
-sections.forEach(s=>{
- s.querySelector('h3').hidden=true
- const expand=s.querySelector('.expand')
- if(!expand)return
- expand.hidden=false
- function change(open){
-  s.querySelectorAll('article:nth-child(n+4)').forEach(x=>x.hidden=!open)
-  expand.textContent=open?expand.dataset.less:expand.dataset.more
-  expand.setAttribute('aria-expanded',String(open))
- }
- change(false)
- expand.onclick=()=>{
-  const open=expand.getAttribute('aria-expanded')==='false'
-  change(open)
-  if(!open)$('.switches').scrollIntoView({block:'start'})
-  else s.querySelector('article:nth-child(4)').scrollIntoView({block:'nearest'})
- }
-})
-chooseGuide(0)
 all('.places img[data-local]').forEach(img=>{
  const fallback=()=>{if(img.getAttribute('src')!==img.dataset.local)img.src=img.dataset.local}
  img.addEventListener('error',fallback,{once:true})
