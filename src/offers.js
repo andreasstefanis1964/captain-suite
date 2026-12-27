@@ -1,17 +1,18 @@
+import {stories} from './offer-copy.js'
 export const campaign='brueckentage-2027'
 const offers=[
- ['03-01','03-15',3,10,'Απόδραση στην Αθήνα','Athens Getaway','Kurzurlaub in Athen'],
- ['03-01','03-15',7,15,'Μια εβδομάδα στην Αθήνα','Weekly Escape','Eine Woche in Athen'],
- ['03-26','03-29',3,10,'Καθολικό Πάσχα στην Αθήνα','Easter in Athens','Ostern in Athen'],
- ['05-06','05-17',11,15,'Έντεκα νύχτες στην Αθήνα','Ascension to Pentecost','Von Himmelfahrt bis Pfingsten'],
- ['05-06','05-09',3,10,'Ανοιξιάτικο τετραήμερο','Ascension weekend','Christi Himmelfahrt in Athen'],
- ['05-14','05-17',3,10,'Αθήνα στα μέσα Μαΐου','Pentecost weekend','Pfingstwochenende in Athen'],
- ['05-27','05-30',3,10,'Τετραήμερο στα τέλη Μαΐου','Corpus Christi weekend','Fronleichnam in Athen']
+ ['getaway','03-01','03-15',3,10,'Απόδραση στην Αθήνα','Athens Getaway','Kurzurlaub in Athen'],
+ ['week','03-01','03-15',7,15,'Μια εβδομάδα στην Αθήνα','Weekly Escape','Eine Woche in Athen'],
+ ['easter','03-26','03-29',3,10,'Πάσχα στην Αθήνα','Easter in Athens','Ostern in Athen'],
+ ['long','05-06','05-17',11,15,'Έντεκα νύχτες στην Αθήνα','Ascension to Pentecost','Von Himmelfahrt bis Pfingsten'],
+ ['ascension','05-06','05-09',3,10,'Ανοιξιάτικο τετραήμερο','Ascension weekend','Christi Himmelfahrt in Athen'],
+ ['pentecost','05-14','05-17',3,10,'Αθήνα στα μέσα Μαΐου','Pentecost weekend','Pfingstwochenende in Athen'],
+ ['corpus','05-27','05-30',3,10,'Τετραήμερο στα τέλη Μαΐου','Corpus Christi weekend','Fronleichnam in Athen']
 ]
 const labels={
- el:['Προσφορές 2027','Διαλέξτε ημερομηνίες','νύχτες','Επιλογή','Η έκπτωση εφαρμόζεται αυτόματα στη διαμονή, ανάλογα με τη διαθεσιμότητα. Εξαιρούνται ο καθαρισμός και το περιβαλλοντικό τέλος.','Άνοιξη στην Αθήνα','Ανακαλύψτε τη Νέα Σμύρνη και την Αθηναϊκή Ριβιέρα με αφετηρία το δικό σας διαμέρισμα.','Επιλέξτε ελεύθερα ημερομηνίες στη φόρμα για να δείτε τις διαθέσιμες τιμές.'],
+ el:['Προσφορές 2027','Διαλέξτε ημερομηνίες','νύχτες','Επιλογή ημερομηνιών','Η έκπτωση εφαρμόζεται αυτόματα στη διαμονή, ανάλογα με τη διαθεσιμότητα. Εξαιρούνται ο καθαρισμός και το περιβαλλοντικό τέλος.','Άνοιξη στην Αθήνα','Ανακαλύψτε τη Νέα Σμύρνη και την Αθηναϊκή Ριβιέρα με αφετηρία το δικό σας διαμέρισμα.','Επιλέξτε ελεύθερα ημερομηνίες στη φόρμα για να δείτε τις διαθέσιμες τιμές.'],
  en:['2027 offers','Choose your dates','nights','Select dates','Discounts apply automatically to accommodation, subject to availability. Cleaning and environmental fees are excluded.','Spring in Athens','Explore Nea Smyrni and the Athenian Riviera from your own two-bedroom apartment.','Check the booking form for current rates on your preferred dates.'],
- de:['Angebote 2027','Reisezeit auswählen','Nächte','Daten wählen','Der Rabatt gilt automatisch für die Übernachtungen, je nach Verfügbarkeit. Reinigung und Umweltabgabe sind ausgenommen.','Brückentage 2027 in Athen','Vom Balkon zum Frühstück in Nea Smyrni, mit der Tram ins Zentrum und am Nachmittag ans Meer. Entdecken Sie Athen von Ihrer Ferienwohnung aus.','Prüfen Sie im Buchungsformular die aktuellen Preise für Ihre Wunschdaten.']
+ de:['Angebote 2027','Reisezeit auswählen','Nächte','Daten wählen','Der Rabatt gilt automatisch für die Übernachtungen, je nach Verfügbarkeit. Reinigung und Umweltabgabe sind ausgenommen.','Brückentage 2027 in Athen','Frühstück auf dem Balkon, ein Spaziergang durch die Altstadt und am Nachmittag ans Meer. Planen Sie Ihre Auszeit in Nea Smyrni.','Prüfen Sie im Buchungsformular die aktuellen Preise für Ihre Wunschdaten.']
 }
 const day=86400000
 export function offersFor(lang,holiday=false,now=new Date()){
@@ -21,20 +22,22 @@ export function offersFor(lang,holiday=false,now=new Date()){
  const rows=[]
  for(const [index,item] of offers.entries()){
   if(holiday&&index<2)continue
-  const [from,to,min,pct]=item
+  const [key,from,to,min,pct]=item
+  const {photo,[lang]:[alt,copy]}=stories[key]
   const start='2027-'+from,end='2027-'+to
   const checkin=today>start?today:start
   const checkout=new Date(Date.parse(checkin)+min*day).toISOString().slice(0,10)
   if(checkout>end)continue
-  const flexible=index<2
-  const name=item[{el:4,en:5,de:6}[lang]]
+  const flexible=checkout<end
+  const name=item[{el:5,en:6,de:7}[lang]]
   const range=fmt.formatRange(new Date(checkin),new Date(end))
-  rows.push(`<li><b>−${pct}%</b><div><h3>${name}</h3><span>${range} · ${min}${flexible?'+':''} ${nights}</span></div>
-  <a href="#book" data-in="${checkin}" data-out="${checkout}" aria-label="${choose} · ${name}">${choose} ↗</a></li>`)
+  const card=`<li><div class="offer-photo"><img loading="lazy" decoding="async" src="/img/${photo}.webp" alt="${alt}"><b>−${pct}%</b></div>
+  <div class="offer-body"><span>${range} · ${min}${flexible?'+':''} ${nights}</span><h3>${name}</h3><p>${copy}</p>
+  <a href="#book" data-in="${checkin}" data-out="${checkout}" aria-label="${choose} · ${name}">${choose} ↗</a></div></li>`
+  if(key==='long')rows.unshift(card)
+  else rows.push(card)
  }
  const linked=lang==='de'&&!holiday&&today<='2027-05-27'
- const tip=holiday&&lang==='de'&&today<='2027-05-06'?
- '<p>Bei einer Arbeitswoche von Montag bis Freitag reichen sechs Urlaubstage für zwölf freie Tage vom 6. bis 17. Mai. Nehmen Sie dafür den 7. und den 10. bis 14. Mai frei.</p>':''
- const html=rows.length?`<section class="offers" id="offers"><small>${label}</small><h2>${heading}</h2>${tip}<ul>${rows.join('')}</ul><p>${note}</p>${linked?'<a class="bridge" href="/de/'+campaign+'/">Brückentage in Athen planen →</a>':''}</section>`:''
+ const html=rows.length?`<section class="offers" id="offers"><small>${label}</small><h2>${heading}</h2><p>${note}</p><ul>${rows.join('')}</ul>${linked?'<a class="bridge" href="/de/'+campaign+'/">Brückentage in Athen planen →</a>':''}</section>`:''
  return {html,label,title,intro:html?intro:empty}
 }

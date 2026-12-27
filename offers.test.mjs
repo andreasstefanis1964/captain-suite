@@ -22,3 +22,23 @@ test('Athens midnight and last feasible arrival',()=>{
  assert.equal(count(on('2027-05-06T21:00Z')),2)
  assert.equal(on('2027-05-28'),'')
 })
+import {existsSync} from 'node:fs'
+test('Each offer has localized copy, an existing photo and matching dates',()=>{
+ const translations=new Set()
+ for(const lang of ['el','de','en']){
+  const html=offersFor(lang,false,new Date('2027-01-15')).html
+  const photos=new Set()
+  for(const [,card] of html.matchAll(/<li>(.*?)<\/li>/gs)){
+   const [,src,alt]=card.match(/src="([^"]+)" alt="([^"]+)"/)
+   assert.ok(alt&&existsSync(new URL('./public'+src,import.meta.url)))
+   photos.add(src)
+   const [,text]=card.match(/<p>(.*?)<\/p>/)
+   assert.ok(text.length>90)
+   translations.add(text)
+   const [,start,end]=card.match(/data-in="([^"]+)" data-out="([^"]+)"/)
+   assert.ok(card.includes('· '+(Date.parse(end)-Date.parse(start))/86400000))
+  }
+  assert.equal(photos.size,7)
+ }
+ assert.equal(translations.size,21)
+})
