@@ -49,11 +49,15 @@ export async function protect(req,env,serve){
 }
 
 // Keep the original legal copy available without the old booking link, scripts or form.
-export async function legacyPage(path,contactCSS,contactLink){
+export async function legacyPage(path,contactCSS,contactLink,credit){
  const response=await fetch('https://captain-suite.com'+path,{redirect:'manual'})
  if(response.status!==200)return new Response('Page unavailable',{status:503})
  return new HTMLRewriter()
-  .on('head',{element(e){e.append(contactCSS,{html:true})}})
+  .on('head',{element(e){e.append(contactCSS+`<style>
+    .footer2 .site-credit{text-align:center;padding:18px 16px 76px;background:#123d3c;color:white;font:14px/1.7 sans-serif}
+    .footer2 .site-credit a{color:white;text-decoration:underline;text-underline-offset:4px}
+  </style>`,{html:true})}})
+  .on('section.footer2',{element(e){e.append(credit,{html:true})}})
   .on('body',{element(e){e.append(contactLink,{html:true})}})
   .on('script,base,object,embed',{element(e){e.remove()}})
   .on('form',{element(e){e.replace('<a href="/en/#contact">Contact Captain’s Suite</a>',{html:true})}})

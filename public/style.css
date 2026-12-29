@@ -114,3 +114,7 @@ header.scrolled,header:has(nav.open,.lang[open]){background:#123d3c;box-shadow:0
 .weather-source a{text-decoration:underline;text-underline-offset:3px}
 .weather:not([hidden])+.explore{margin-top:40px;padding-top:36px}
 @media(max-width:650px){.weather:not([hidden]){padding:22px}.weather-values{width:100%;justify-content:space-between}.weather-source{border-top:1px solid #ffffff44;width:100%;padding-top:12px}}
+
+#contact .site-credit{flex:0 0 100%;border-top:1px solid #ffffff38;padding-top:24px;color:#d4e4df;text-align:center;font-size:13px;line-height:1.75}
+#contact .site-credit a{display:inline-block;color:white;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff80}
+#contact .site-credit a:hover{ text-decoration-color:currentColor }

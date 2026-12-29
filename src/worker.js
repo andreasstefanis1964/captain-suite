@@ -13,6 +13,15 @@ const home='https://captain-suite.com', langs=Object.keys(ui), routes=['','famil
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const icons={boat:'M1 21q3-2 6 0t6 0t6 0t5 0M3 17h19l-3 2H6zM12 2v13H3Q9 9 12 2ZM15 6v9h6Z',calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18',guest:'M15 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21v-2a8 6 0 0 1 16 0v2M17 4q6 4 0 7m2 3q4 2 3 7',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',right:'M3 12h18m-7-7 7 7-7 7',left:'M21 12H3m7-7-7 7 7 7',down:'m6 9 6 6 6-6',menu:'M2 8h20M2 16h20',close:'M5 5l14 14M5 19 19 5',pin:'M12 22S4 14 4 10a8 8 0 0 1 16 0c0 4-8 12-8 12M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>'
+function siteCredit(lang){
+ const intro={
+  el:'Η ιστοσελίδα σχεδιάστηκε και κατασκευάστηκε από την',
+  en:'Website designed and built by',
+  de:'Webdesign und Umsetzung von'
+ }[lang]
+ const url='https://ela-tourism-technologies.com/'+(lang==='en'?'':lang+'/')
+ return `<div class="site-credit">${intro} <a href="${url}" target="_blank" rel="noopener noreferrer">A.S. ELA TOURISM TECHNOLOGIES LTD</a></div>`
+}
 const contactCSS='<link rel="stylesheet" href="/whatsapp.css?v=offers1">'
 export function render(lang,route='',live={},data){
 const t=ui[lang].split('|'),s=content.find(c=>c.language===lang),d=Object.fromEntries(Object.keys(s).map(k=>[k,esc(live[k]||s[k])]))
@@ -49,7 +58,7 @@ ${guide(lang,data)}
 ${arrival(lang,t[45],d.parking)}
 <div class="links">${routes.slice(1).map((r,i)=>'<a href="/'+lang+'/'+r+'/">'+t[i+22]+' ↗</a>').join('')}</div>
 <section class="faq"><h2>${t[25]}</h2>${[d.parking,d.arrival,d.direct,t[47]].map((x,i)=>'<details'+(i===0?' id="parking"':'')+'><summary>'+(i===3?t[46]:t[26+i])+'</summary><p>'+x+'</p></details>').join('')}<a class="cta" href="#book">${t[14]} ${icon('right')}</a></section></div></main>
-<footer id="contact">${logo}<div>${t[45]}<br>${t[30]} 00000776672</div><div><a href="tel:+306976713377">+30 697 671 3377</a><br><a href="mailto:info@ela-tourism-technologies.com">info@ela-tourism-technologies.com</a><br>${whatsapp(lang,'footer')}</div></footer>${controls(lang)}${whatsapp(lang,'floating')}
+<footer id="contact">${logo}<div>${t[45]}<br>${t[30]} 00000776672</div><div><a href="tel:+306976713377">+30 697 671 3377</a><br><a href="mailto:info@ela-tourism-technologies.com">info@ela-tourism-technologies.com</a><br>${whatsapp(lang,'footer')}</div>${siteCredit(lang)}</footer>${controls(lang)}${whatsapp(lang,'floating')}
 <dialog><button class="close" aria-label="${t[36]}">${icon('close')}</button><img alt=""><div>${arrows}</div></dialog><script id="labels" type="application/json">${JSON.stringify(t)}</script></body></html>`}
 export default {fetch(req,env){return protect(req,env,serve)}}
 async function serve(req,env){
@@ -59,7 +68,7 @@ if(langs.includes(lang)&&(routes.includes(route)||route===campaign)&&u.pathname=
 if(lang==='index.html')return Response.redirect(u.origin+'/el/'+u.search,301)
 if(!lang)return Response.redirect(u.origin+'/el/'+u.search,302)
 if(!langs.includes(lang)||!(routes.includes(route)||route===campaign)||u.pathname.split('/').filter(Boolean).length>2){
- if(['/privacy-policy.html','/page2.html'].includes(u.pathname))return legacyPage(u.pathname,contactCSS,whatsapp('en','floating'))
+ if(['/privacy-policy.html','/page2.html'].includes(u.pathname))return legacyPage(u.pathname,contactCSS,whatsapp('en','floating'),siteCredit('en'))
  if(['/policy.html','/terms.html'].includes(u.pathname))return Response.redirect(u.origin+(u.pathname==='/terms.html'?'/page2.html':'/privacy-policy.html'),301)
  if(u.hostname==='captain-suite.com' && /^\/assets\/[a-zA-Z0-9._/-]+\.(css|woff2?|ttf|webp|png|jpe?g|gif|ico)$/i.test(u.pathname)){
   return fetch(u.origin+u.pathname,{redirect:'manual'})
