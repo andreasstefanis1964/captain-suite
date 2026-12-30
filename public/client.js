@@ -235,6 +235,7 @@ f.onsubmit=e=>{if(!validAges()){e.preventDefault();return}}
   marker.getElement().setAttribute('aria-label',label)
   return marker
  }
+ const anchorIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2.5"/><path d="M12 6.5V22M7 10h10M2 14c0 5 6 7 10 8 4-1 10-3 10-8M2 14l3 2M22 14l-3 2"/></svg>'
  function draw(){
   layer.clearLayers()
   const suite={coords:home,name:"Captain’s Suite"}
@@ -247,7 +248,7 @@ f.onsubmit=e=>{if(!validAges()){e.preventDefault();return}}
   }
   for(const {items} of groups){
    const first=items[0]
-   if(items.length===1&&first===suite)pin(home,suite.name,'⚓','suite-pin').bindPopup(suite.name)
+   if(items.length===1&&first===suite)pin(home,suite.name,anchorIcon,'suite-pin').bindPopup(suite.name)
    else if(items.length===1)pin(first.coords,first.name,String(first.num),'pin-'+first.kind).on('click',()=>show(first))
    else pin(first.coords,items.map(p=>p.name).join(', '),'×'+items.length,first===suite?'suite-pin':'group-pin')
     .on('click',()=>fit(items.map(p=>p.coords)))

@@ -92,7 +92,8 @@ header.scrolled,header:has(nav.open,.lang[open]){background:#123d3c;box-shadow:0
 .overview{position:absolute;z-index:999;top:12px;right:12px;box-shadow:0 2px 6px #163f4022}
 #atlas .atlas-pin,.locate:before{display:grid;place-items:center;border-radius:50%;background:#124d4c;color:white;font:600 14px Inter,sans-serif}
 #atlas .atlas-pin{border:2px solid white;box-shadow:0 2px 6px #14393966}
-#atlas .suite-pin{background:#ffdf9a;color:#153a3a;font-size:19px}
+#atlas .suite-pin{background:var(--navy);color:white}
+#atlas .suite-pin svg{width:21px;height:21px;stroke-width:1.9}
 #atlas .group-pin{background:#8c462c}
 #atlas .atlas-pin:hover,#atlas .atlas-pin:focus-visible{outline:3px solid #ffbc65}
 #atlas strong{display:block;color:#163f40;font:22px/1.1 Georgia,serif;margin:6px 0 10px}
@@ -103,14 +104,14 @@ header.scrolled,header:has(nav.open,.lang[open]){background:#123d3c;box-shadow:0
 .locate:hover,.overview:hover{background:#e5efeb}
 @media(max-width:650px){#activity{width:100%}#atlas{height:355px}.overview{font-size:13px}.explore h2{overflow-wrap:anywhere}}
 
-.weather:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:22px;padding:26px 4%;background:#124d4c;color:#fffdf6;border-radius:16px;font-size:15px}
+.weather:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:22px;padding:26px 4%;background:var(--navy);color:white;border-radius:16px;font-size:15px}
 .weather-now,.weather-values{display:flex;align-items:center;gap:14px}
 .weather-now{margin-top:8px;flex-wrap:wrap;gap:10px}
 .weather-now strong,.weather-now [aria-hidden]{font:normal 36px/1 Georgia,serif}
-.weather-now [aria-hidden]{color:#ffdc91}
+.weather-now [aria-hidden]{color:white}
 .weather-values{gap:32px}
 .weather-values b{display:block;font-size:20px;margin-top:6px}
-.weather-source{font-size:13px;line-height:1.55;color:#def1eb}
+.weather-source{font-size:13px;line-height:1.55;color:#e0edfa}
 .weather-source a{text-decoration:underline;text-underline-offset:3px}
 .weather:not([hidden])+.explore:not(.expanded){margin-top:40px;padding-top:36px}
 @media(max-width:650px){.weather:not([hidden]){padding:22px}.weather-values{width:100%;justify-content:space-between}.weather-source{border-top:1px solid #ffffff44;width:100%;padding-top:12px}}
