@@ -28,3 +28,13 @@ a.cs-whatsapp svg{width:31px;height:31px}
  #consent-box:not([hidden]) ~ .cs-whatsapp{bottom:auto;left:auto;top:calc(var(--bar,72px) + 10px);right:14px}
 }
 @media print{a.cs-whatsapp{display:none}}
+
+/* Shared by the main site and the two legacy legal pages. */
+.site-credit{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.site-credit a{display:inline-flex;align-items:center;gap:12px;max-width:100%}
+.site-credit a img{box-sizing:border-box;flex:none;width:100px;height:53px;padding:4px 5px;background:white;border-radius:6px;object-fit:contain}
+@media(max-width:520px){
+ .site-credit a{gap:9px;text-align:left;line-height:1.55}
+ .site-credit a span{max-width:19ch}
+ .site-credit a img{width:85px;height:46px}
+}

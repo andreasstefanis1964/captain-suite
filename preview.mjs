@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs'
 import {extname} from 'node:path'
 import {render} from './src/worker.js'
 process.chdir(import.meta.dirname)
-const types={'.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.css':'text/css','.js':'text/javascript'}
+const types={'.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2','.css':'text/css','.js':'text/javascript'}
 createServer(async(req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname
  if(path==='/weather.json'){

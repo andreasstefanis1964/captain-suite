@@ -20,7 +20,7 @@ function siteCredit(lang){
   de:'Webdesign und Umsetzung von'
  }[lang]
  const url='https://ela-tourism-technologies.com/'+(lang==='en'?'':lang+'/')
- return `<div class="site-credit">${intro} <a href="${url}" target="_blank" rel="noopener noreferrer">A.S. ELA TOURISM TECHNOLOGIES LTD</a></div>`
+ return `<div class="site-credit"><span>${intro}</span> <a href="${url}" target="_blank" rel="noopener noreferrer"><img src="/ela-logo.png?v=offers1" alt="" width="90" height="45" loading="lazy"><span>A.S. ELA TOURISM TECHNOLOGIES LTD</span></a></div>`
 }
 const contactCSS='<link rel="stylesheet" href="/whatsapp.css?v=offers1">'
 export function render(lang,route='',live={},data){

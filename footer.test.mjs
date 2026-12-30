@@ -10,6 +10,6 @@ for(const lang of ['el','en','de'])test('Linked footer credit in '+lang,()=>{
   const footer=html.match(/<footer[^>]*>(.*?)<\/footer>/s)[1]
   assert.equal(footer.match(/class="site-credit"/g)?.length,1)
   assert.ok(footer.includes('href="https://ela-tourism-technologies.com/'+path+'"'))
-  assert.ok(footer.includes('>A.S. ELA TOURISM TECHNOLOGIES LTD</a>'))
+  assert.match(footer,/<a [^>]+><img src="\/ela-logo.png[^"]*" alt=""[^>]*><span>A\.S\. ELA TOURISM TECHNOLOGIES LTD<\/span><\/a>/)
  }
 })
