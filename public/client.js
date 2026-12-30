@@ -6,7 +6,6 @@ window.addEventListener('pageshow',updateHeader)
 $('.menu').onclick=()=>$('nav').classList.toggle('open')
 document.addEventListener('click',e=>{
  if(!e.target.closest('.menu'))$('nav').classList.remove('open')
- if(!e.target.closest('.lang'))$('.lang').open=false
  if(!e.composedPath().includes($('.people')))toggle(false)
 })
 const pictures=all('.grid img'),dialog=$('dialog'),bg=$('.back'),slides=[bg.cloneNode(),...pictures.filter(x=>x.src!==bg.src).slice(0,4)]
@@ -33,6 +32,98 @@ for(const x of [a,b]){
  x.onchange=dates
  x.onclick=()=>{try{x.showPicker()}catch{}}
 }
+{
+ const picker=document.createElement('dialog')
+ picker.className='stay-picker'
+ picker.setAttribute('aria-label',t[8])
+ picker.innerHTML=`<button class="dismiss" aria-label="${t[36]}">×</button>
+ <h2>${t[8]}</h2><div class="range"></div>
+ <div class="months"><button aria-label="${t[37]}">‹</button><strong aria-live="polite"></strong><button aria-label="${t[38]}">›</button></div>
+ <div class="days"></div><button class="apply">${t[13]}</button>`
+ document.body.append(picker)
+ const range=picker.querySelector('.range'),days=picker.querySelector('.days'),apply=picker.querySelector('.apply')
+ const [prev,next]=picker.querySelectorAll('.months button')
+ const date=s=>new Date(s+'T12:00')
+ const fmt=(s,options)=>date(s).toLocaleDateString(lang,options)
+ const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+ let start,end,month,leaving
+ function drawCalendar(){
+  range.replaceChildren()
+  for(const [i,s] of [start,end].entries()){
+   const button=document.createElement('button')
+   button.textContent=t[5+i]+' · '+(s?fmt(s,{day:'numeric',month:'short'}):'—')
+   button.disabled=i===1&&!start
+   button.setAttribute('aria-pressed',String(i===Number(leaving)))
+   button.onclick=()=>{
+    leaving=Boolean(i)
+    month=date(s||start||a.min)
+    month.setDate(1)
+    drawCalendar()
+   }
+   range.append(button)
+  }
+  picker.querySelector('strong').textContent=fmt(iso(month),{month:'long',year:'numeric'})
+  prev.disabled=iso(month).slice(0,7)<=a.min.slice(0,7)
+  const weekday=new Intl.DateTimeFormat(lang,{weekday:'short'})
+  days.replaceChildren()
+  for(let i=0;i<7;i++){
+   const name=document.createElement('span')
+   name.textContent=weekday.format(new Date(2024,0,1+i))
+   days.append(name)
+  }
+  for(let i=0;i<(month.getDay()+6)%7;i++)days.append(document.createElement('span'))
+  const d=new Date(month)
+  while(d.getMonth()===month.getMonth()){
+   const value=iso(d),button=document.createElement('button')
+   button.textContent=d.getDate()
+   button.setAttribute('aria-label',fmt(value,{dateStyle:'long'}))
+   button.disabled=value<a.min||(leaving&&value<=start)
+   if(value===start||value===end)button.className='boundary'
+   else if(start&&value>start&&value<end)button.className='inside'
+   button.onclick=()=>{
+    if(!leaving){
+     start=value
+     end=''
+     leaving=true
+     if(nextDay(start).slice(0,7)!==start.slice(0,7))month=date(nextDay(start))
+    }
+    else end=value
+    drawCalendar()
+    if(end)apply.focus()
+    else (days.querySelector('button:enabled')||next).focus()
+   }
+   days.append(button)
+   d.setDate(d.getDate()+1)
+  }
+  apply.disabled=!start||!end
+ }
+ prev.onclick=()=>{month.setMonth(month.getMonth()-1);drawCalendar()}
+ next.onclick=()=>{month.setMonth(month.getMonth()+1);drawCalendar()}
+ picker.querySelector('.dismiss').onclick=()=>picker.close()
+ picker.onclick=e=>{
+  const r=picker.getBoundingClientRect()
+  if(e.target===picker&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))picker.close()
+ }
+ apply.onclick=()=>{
+  a.value=start
+  b.value=end
+  dates()
+  picker.close()
+  f.scrollIntoView({block:'center',behavior:'instant'})
+  guests.focus({preventScroll:true})
+ }
+ $('.book').onclick=e=>{
+  e.preventDefault()
+  $('nav').classList.remove('open')
+  start=a.value>=a.min?a.value:''
+  end=start&&b.value>start?b.value:''
+  leaving=false
+  month=date(start||a.min)
+  month.setDate(1)
+  drawCalendar()
+  picker.showModal()
+ }
+}
 let adults=2,ages=[]
 function toggle(open){p.hidden=!open;guests.setAttribute('aria-expanded',open)}
 guests.onclick=()=>toggle(p.hidden)
@@ -55,55 +146,87 @@ for(const link of all('.offers a[data-in]')){
   guests.focus({preventScroll:true})
  }
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);$('.lang').open=false;$('nav').classList.remove('open')}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);$('nav').classList.remove('open')}})
 f.onsubmit=e=>{if(!validAges()){e.preventDefault();return}}
 {
- const areas=all('.switches button'),sections=all('.destinations'),filter=$('#activity')
- const box=$('.atlas'),canvas=$('#atlas'),home=[37.9433427,23.7205627]
- let active=0,points=[],map,layer
- $('.switches').hidden=filter.hidden=false
+ const areas=all('.switches button'),sections=all('.destinations'),filters=all('#activity button')
+ const box=$('.atlas'),canvas=$('#atlas'),home=[37.9433427,23.7205627],size=$('.map-size')
+ const list=$('.guide-list'),guide=$('#guide')
+ let active=1,category='all',points=[],map,layer
+ $('.switches').hidden=$('#activity').hidden=false
+ function matches(card){
+  return category==='all'||card.dataset.tags.split(' ').includes(category)
+ }
  function update(){
-  const cards=[...sections[active].querySelectorAll('article')]
-  const matches=(card,value)=>value==='all'||card.dataset.tags.split(' ').includes(value)
-  for(const opt of filter.options)opt.disabled=!cards.some(c=>matches(c,opt.value))
-  cards.forEach(c=>c.hidden=!matches(c,filter.value))
-  points=cards.filter(c=>!c.hidden&&c.dataset.point!==',').map((card,i)=>{
+  const cards=[]
+  areas.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===active)))
+  filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.value===category)))
+  sections.forEach((section,i)=>{
+   const items=[...section.querySelectorAll('article')]
+   section.hidden=(active!==0&&active!==i+1)||!items.some(matches)
+   section.querySelector('h3').hidden=active!==0
+   section.querySelector('p').hidden=category!=='all'||active===0
+   for(const card of items){
+    card.hidden=!matches(card)
+    if(!section.hidden&&!card.hidden&&card.dataset.point!==',')cards.push(card)
+   }
+  })
+  list.scrollTop=0
+  points=cards.map((card,i)=>{
    const btn=card.querySelector('.locate'),coords=card.dataset.point.split(',').map(Number)
-   const point={card,coords,name:card.querySelector('h4').textContent,num:i+1}
+   const point={card,coords,name:card.querySelector('h4').textContent,num:i+1,kind:card.dataset.tags.split(' ')[0]}
    btn.hidden=!map
    btn.dataset.num=point.num
    btn.onclick=()=>{
-    box.scrollIntoView({block:'center'})
-    map.setView(coords,16,{animate:false})
+    if(!guide.classList.contains('expanded'))box.scrollIntoView({block:'center'})
+    map.setView(coords,17,{animate:false})
     show(point)
    }
    return point
   })
   if(map)overview()
  }
- function choose(i){
-  active=i
-  sections.forEach((s,j)=>{
-   s.hidden=i!==j
-   s.querySelector('h3').hidden=true
-   areas[j].setAttribute('aria-pressed',String(i===j))
-  })
-  filter.value='all'
-  update()
- }
  function show({card,coords,name}){
   const content=document.createElement('div')
   const title=document.createElement('strong')
   title.textContent=name
-  content.append(title,card.querySelector('a').cloneNode(true))
-  L.popup({offset:[0,-15],maxWidth:215}).setLatLng(coords).setContent(content).openOn(map)
+  const image=card.querySelector('img')
+  if(image&&canvas.clientHeight>400){
+   const photo=image.cloneNode()
+   photo.loading='eager'
+   photo.alt=''
+   content.append(photo)
+  }
+  content.append(title,card.querySelector('p').cloneNode(true),card.querySelector('a').cloneNode(true))
+  L.popup({offset:[0,-15],maxWidth:Math.min(240,canvas.clientWidth-70),autoPanPaddingTopLeft:[16,54]}).setLatLng(coords).setContent(content).openOn(map)
+  card.classList.add('selected')
+  if(list.scrollHeight>list.clientHeight)list.scrollTop+=card.getBoundingClientRect().top-list.getBoundingClientRect().top-8
  }
+ function expand(open){
+  guide.classList.toggle('expanded',open)
+  document.body.classList.toggle('map-open',open)
+  if(open){
+   const selected=filters.find(btn=>btn.value===category)
+   const strip=$('#activity')
+   strip.scrollLeft+=selected.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-selected.offsetWidth)/2
+  }
+  size.textContent=open?'×':'⛶'
+  size.setAttribute('aria-label',open?size.dataset.close:size.dataset.open)
+  size.setAttribute('aria-pressed',String(open))
+  map.invalidateSize()
+  overview()
+  if(!open)guide.scrollIntoView({block:'start',behavior:'instant'})
+ }
+ size.onclick=()=>expand(!guide.classList.contains('expanded'))
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&guide.classList.contains('expanded'))expand(false)
+ })
  function fit(coords){
   map.closePopup()
-  map.fitBounds(coords,{paddingTopLeft:[45,80],paddingBottomRight:[45,45],maxZoom:17,animate:false})
+  map.fitBounds(coords,{paddingTopLeft:[45,80],paddingBottomRight:[45,45],maxZoom:18,animate:false})
  }
  function overview(){
-  fit([home,...points.map(p=>p.coords)])
+  fit([...(category==="all"&&active===1?[home]:[]),...points.map(p=>p.coords)])
   draw()
  }
  function pin(coords,label,text,kind){
@@ -125,7 +248,7 @@ f.onsubmit=e=>{if(!validAges()){e.preventDefault();return}}
   for(const {items} of groups){
    const first=items[0]
    if(items.length===1&&first===suite)pin(home,suite.name,'⚓','suite-pin').bindPopup(suite.name)
-   else if(items.length===1)pin(first.coords,first.name,String(first.num),'').on('click',()=>show(first))
+   else if(items.length===1)pin(first.coords,first.name,String(first.num),'pin-'+first.kind).on('click',()=>show(first))
    else pin(first.coords,items.map(p=>p.name).join(', '),'×'+items.length,first===suite?'suite-pin':'group-pin')
     .on('click',()=>fit(items.map(p=>p.coords)))
   }
@@ -134,11 +257,12 @@ f.onsubmit=e=>{if(!validAges()){e.preventDefault();return}}
   box.hidden=false
   const status=box.querySelector('p')
   if(!window.L){
-   canvas.hidden=$('.overview').hidden=true
+   size.hidden=canvas.hidden=$('.overview').hidden=true
    status.hidden=false
    return
   }
   map=L.map(canvas,{zoomControl:false,scrollWheelZoom:false,maxZoom:19})
+  map.on('popupclose',()=>list.querySelector('.selected')?.classList.remove('selected'))
   layer=L.layerGroup().addTo(map)
   L.control.zoom({zoomInTitle:canvas.dataset.plus,zoomOutTitle:canvas.dataset.minus}).addTo(map)
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
@@ -148,9 +272,17 @@ f.onsubmit=e=>{if(!validAges()){e.preventDefault();return}}
   update()
   map.on('zoomend',draw)
  }
- areas.forEach((btn,i)=>btn.onclick=()=>choose(i))
- filter.onchange=update
- choose(0)
+ areas.forEach((btn,i)=>btn.onclick=()=>{
+  active=i
+  if(i&&![...sections[i-1].querySelectorAll('article')].some(matches))category='all'
+  update()
+ })
+ filters.forEach(btn=>btn.onclick=()=>{
+  category=btn.value
+  if(active&&![...sections[active-1].querySelectorAll('article')].some(matches))active=0
+  update()
+ })
+ update()
  if('IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>{
    if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();init()}
@@ -239,7 +371,7 @@ function configureStats(box){
 }
 if($('#consent-box'))configureStats($('#consent-box'))
 
-const weather=$('.weather')
+const weather=$('.weather'),skyLink=$('.sky-link')
 if(weather){
  const clock=new Intl.DateTimeFormat(lang,{timeZone:'Europe/Athens',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
  const conditions=weather.dataset.conditions.split('|')
@@ -263,8 +395,11 @@ if(weather){
     times[i].textContent=clock.format(value)
    })
    last=Date.now()
-   weather.hidden=false
-  }catch{weather.hidden=true}
+   skyLink.textContent=icons[w.index]+' '+w.temp+'°C'
+   skyLink.title=weather.getAttribute('aria-label')+' · '+conditions[w.index]+' · '+w.temp+' °C'
+   skyLink.setAttribute('aria-label',skyLink.title)
+   skyLink.hidden=weather.hidden=false
+  }catch{skyLink.hidden=weather.hidden=true}
   finally{busy=false}
  }
  refreshWeather()

@@ -4,13 +4,13 @@ export const pins={
  '4185':[37.94946,23.71621,'walk'],
  '4183':[37.942775,23.71386,'transport'],
  '84':[37.97155,23.72674,'culture walk'],
- '6503':[37.96845,23.72852,'culture'],
+ '6503':[37.96845,23.72852,'museum culture'],
  '463':[37.97548,23.7348,'walk culture'],
  '72':[37.97076,23.72458,'culture'],
  '677':[37.9761,23.72572,'walk food'],
  '688':[37.9763,23.72855,'walk culture'],
  '35':[37.98025,23.73482,'culture walk'],
- '79':[37.9756,23.7494,'culture'],
+ '79':[37.9756,23.7494,'museum culture'],
  '80':[37.94085,23.69248,'walk culture'],
  alimos:[37.9062,23.7177,'sea'],
  kavouri:[37.8197,23.7688,'sea walk food'],
@@ -24,3 +24,31 @@ export const mapText={
  en:['Things to do and see','Interactive map','All activities','Walks','Arts and history','Beaches and swimming','Cafés and food','Transport','Show all pins','Show on map','Map unavailable. Use the directions links below.','Zoom in','Zoom out'],
  de:['Aktivitäten und Sehenswürdigkeiten','Interaktive Karte','Alle Aktivitäten','Spaziergänge','Kultur','Strände und Baden','Cafés und Essen','Verkehr','Alle Ziele zeigen','Auf der Karte zeigen','Karte nicht verfügbar. Nutzen Sie die Routenlinks.','Vergrößern','Verkleinern']
 }
+
+// OSM positions for the extra guide entries. Names and directions are separate from map labels.
+export const extras=[
+ ['lefteris',0,37.9471028,23.7119955,'restaurant food','Ο Λευτέρης','O Lefteris','O Lefteris','Σουβλάκι στην Ομήρου 66, κοντά στην πλατεία.','Souvlaki at 66 Omirou, near the square.','Souvlaki in der Omirou 66, nahe dem Platz.'],
+ ['amigos',0,37.9450079,23.7122376,'restaurant food','Amigos','Amigos','Amigos','Μεξικάνικη κουζίνα στη Μεγάλου Αλεξάνδρου 70.','Mexican food at 70 Megalou Alexandrou.','Mexikanische Küche in der Megalou Alexandrou 70.'],
+ ['pasteria',0,37.9455621,23.7111379,'restaurant food','La Pasteria','La Pasteria','La Pasteria','Ιταλική κουζίνα και ζυμαρικά στην Αδραμυττίου.','Italian cooking and pasta on Adramyttiou Street.','Italienische Küche und Pasta in der Adramyttiou.'],
+ ['fotini',0,37.9467197,23.7151247,'transport','Τραμ Αγία Φωτεινή · Πλατεία','Agia Fotini tram stop','Tramhaltestelle Agia Fotini','Η στάση του τραμ για την κεντρική πλατεία.','The tram stop by the main square.','Haltestelle am zentralen Platz von Nea Smyrni.'],
+ ['nam',1,37.9890022,23.7326517,'museum culture','Εθνικό Αρχαιολογικό Μουσείο','National Archaeological Museum','Archäologisches Nationalmuseum','Γνωρίστε τη μυκηναϊκή τέχνη και τα αρχαία γλυπτά της συλλογής.','Explore Mycenaean art and ancient Greek sculpture.','Entdecken Sie mykenische Kunst und antike griechische Skulpturen.'],
+ ['acrometro',1,37.9688593,23.7295312,'transport','Μετρό Ακρόπολη','Acropoli metro','Metro Akropoli','Αφετηρία για το Μουσείο Ακρόπολης και τη Διονυσίου Αρεοπαγίτου.','Start here for the Acropolis Museum and Dionysiou Areopagitou.','Ausgangspunkt für das Akropolismuseum und die Dionysiou Areopagitou.'],
+ ['syntagma',1,37.9754953,23.7356676,'transport','Μετρό Σύνταγμα','Syntagma metro','Metro Syntagma','Αλλαγή μεταξύ των γραμμών 2 και 3 στην πλατεία Συντάγματος.','Change between lines 2 and 3 at Syntagma Square.','Am Syntagma-Platz zwischen den Linien 2 und 3 umsteigen.'],
+ ['kosmos',1,37.9576705,23.7283724,'transport','Μετρό Νέος Κόσμος','Neos Kosmos metro','Metro Neos Kosmos','Από το τραμ στο μετρό για το κέντρο της Αθήνας.','Switch from the tram to the metro for central Athens.','Von der Tram in die Metro Richtung Zentrum umsteigen.']
+]
+for(const [id,,lat,lon,tags] of extras)pins[id]=[lat,lon,tags]
+export const categories={
+ all:['Όλα','All','Alle'],
+ culture:['Αξιοθέατα','Sights','Sehenswürdigkeiten'],
+ museum:['Μουσεία','Museums','Museen'],
+ sea:['Παραλίες','Beaches','Strände'],
+ restaurant:['Εστιατόρια','Restaurants','Restaurants'],
+ walk:['Περίπατοι','Walks','Spaziergänge'],
+ transport:['Συγκοινωνίες','Public transport','Nahverkehr'],
+ food:['Καφές και φαγητό','Cafés and food','Cafés und Essen']
+}
+export const mapActions=[
+ ['Όλες οι περιοχές','Μεγέθυνση χάρτη','Κλείσιμο χάρτη','Χάρτης','Σημεία στον χάρτη'],
+ ['All areas','Expand map','Close map','Map','Places on the map'],
+ ['Alle Gebiete','Karte vergrößern','Karte schließen','Karte','Orte auf der Karte']
+]

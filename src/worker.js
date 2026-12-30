@@ -1,3 +1,4 @@
+import {toolbar} from './toolbar.js'
 import {weatherBox,weatherResponse} from "./weather.js"
 import {campaign,offersFor} from './offers.js'
 import {whatsapp} from './direct.js'
@@ -40,7 +41,7 @@ return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">${verifi
  address:{'@type':'PostalAddress',streetAddress:'Dardanellion 62',addressLocality:'Nea Smyrni',addressRegion:'Attica',postalCode:'17124',addressCountry:'GR'},
  containsPlace:{'@type':'Accommodation',additionalType:'EntirePlace',numberOfBedrooms:2,numberOfBathroomsTotal:2,occupancy:{'@type':'QuantitativeValue',value:4},floorSize:{'@type':'QuantitativeValue',value:89,unitCode:'MTK'}}
 })}</script></head>
-<body><header>${logo}<nav>${['suite','gallery','guide','location','contact'].map((k,i)=>'<a href="#'+k+'">'+[t[0],t[1],guideTitle(lang),t[2],t[3]][i]+'</a>').join('')}</nav><div class="tools"><details class="lang"><summary>${icon('globe')}${lang.toUpperCase()}${icon('down')}</summary><div>${langs.map((l,i)=>'<a lang="'+l+'" href="'+path(l)+'">'+['Ελληνικά','English','Deutsch'][i]+'</a>').join('')}</div></details><a class="book" href="#book">${t[4]}${icon('right')}</a><button class="menu" aria-label="${t[39]}">${icon('menu')}</button></div></header><main><section class="hero"><img class="back" src="${hero}" alt="${t[alt[photos.indexOf([13,11,14,26][sub])]]}" fetchpriority="high">
+<body><header>${logo}<nav>${['suite','gallery','guide','location','contact'].map((k,i)=>'<a href="#'+k+'">'+[t[0],t[1],guideTitle(lang),t[2],t[3]][i]+'</a>').join('')}</nav>${toolbar(lang,path,t,icon)}</header><main><section class="hero"><img class="back" src="${hero}" alt="${t[alt[photos.indexOf([13,11,14,26][sub])]]}" fetchpriority="high">
 
 <div class="intro"><div class="eyebrow">${icon('pin')}${d.location}</div><h1 class="${sub?'sub':''}">${holiday?offers.title:sub?t[21+sub]:d.title}</h1><p>${holiday?offers.intro:sub?d[route]:d.intro}</p></div>
 <div class="slider"><span>01</span><i></i>05 ${arrows}</div></section>

@@ -6,7 +6,7 @@ const labels={
 }
 export function weatherBox(lang){
  const [title,wind,humidity,forecast,updated,...conditions]=labels[lang]
- return `<aside class="weather" hidden aria-label="${title}" data-conditions="${conditions.join('|')}">
+ return `<aside id="weather" class="weather" hidden aria-label="${title}" data-conditions="${conditions.join('|')}">
  <div><b>${title}</b><div class="weather-now"><span aria-hidden="true"></span><strong></strong><span class="sky"></span></div></div>
  <div class="weather-values"><div>${wind}<b class="wind"></b></div><div>${humidity}<b class="humidity"></b></div></div>
  <div class="weather-source">${forecast} · <time></time><br>${updated} <time></time><br>
