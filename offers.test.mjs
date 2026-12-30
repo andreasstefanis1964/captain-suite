@@ -53,3 +53,14 @@ test('One floating WhatsApp contact per page, with localized text and separate v
   }
  }
 })
+test('Offer banner follows the highest remaining discount and expires with the cards',()=>{
+ for(const lang of ['el','en','de']){
+  for(const holiday of [true,false]){
+   const banner=iso=>offersFor(lang,holiday,new Date(iso)).banner
+   assert.match(banner('2027-01-01'),/href="#offers"/)
+   assert.match(banner('2027-05-06T20:59Z'),/15%/)
+   assert.match(banner('2027-05-06T21:00Z'),/10%/)
+   assert.equal(banner('2027-05-28'),'')
+  }
+ }
+})

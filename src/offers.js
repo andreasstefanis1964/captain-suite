@@ -20,6 +20,7 @@ export function offersFor(lang,holiday=false,now=new Date()){
  const [label,heading,nights,choose,note,title,intro,empty]=labels[lang]
  const fmt=new Intl.DateTimeFormat(lang,{month:'short',day:'numeric',timeZone:'UTC'})
  const rows=[]
+ let maxDiscount=0
  for(const [index,item] of offers.entries()){
   if(holiday&&index<2)continue
   const [key,from,to,min,pct]=item
@@ -28,6 +29,7 @@ export function offersFor(lang,holiday=false,now=new Date()){
   const checkin=today>start?today:start
   const checkout=new Date(Date.parse(checkin)+min*day).toISOString().slice(0,10)
   if(checkout>end)continue
+  maxDiscount=Math.max(maxDiscount,pct)
   const flexible=checkout<end
   const name=item[{el:5,en:6,de:7}[lang]]
   const range=fmt.formatRange(new Date(checkin),new Date(end))
@@ -39,5 +41,10 @@ export function offersFor(lang,holiday=false,now=new Date()){
  }
  const linked=lang==='de'&&!holiday&&today<='2027-05-27'
  const html=rows.length?`<section class="offers" id="offers"><small>${label}</small><h2>${heading}</h2><p>${note}</p><ul>${rows.join('')}</ul>${linked?'<a class="bridge" href="/de/'+campaign+'/">Brückentage in Athen planen →</a>':''}</section>`:''
- return {html,label,title,intro:html?intro:empty}
+ const saving={el:`Έως ${maxDiscount}% έκπτωση`,en:`Up to ${maxDiscount}% off`,de:`Bis zu ${maxDiscount}% Rabatt`}[lang]
+ const banner=html?`<a class="offer-banner" href="#offers">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4a1 1 0 0 1 1-1h8l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1.5"/></svg>
+ <strong>${label}</strong><span>${saving}</span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>`:''
+ return {html,label,title,intro:html?intro:empty,banner}
 }

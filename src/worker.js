@@ -41,14 +41,13 @@ return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">${verifi
  address:{'@type':'PostalAddress',streetAddress:'Dardanellion 62',addressLocality:'Nea Smyrni',addressRegion:'Attica',postalCode:'17124',addressCountry:'GR'},
  containsPlace:{'@type':'Accommodation',additionalType:'EntirePlace',numberOfBedrooms:2,numberOfBathroomsTotal:2,occupancy:{'@type':'QuantitativeValue',value:4},floorSize:{'@type':'QuantitativeValue',value:89,unitCode:'MTK'}}
 })}</script></head>
-<body><header>${logo}<nav>${['suite','gallery','guide','location','contact'].map((k,i)=>'<a href="#'+k+'">'+[t[0],t[1],guideTitle(lang),t[2],t[3]][i]+'</a>').join('')}</nav>${toolbar(lang,path,t,icon)}</header><main><section class="hero"><img class="back" src="${hero}" alt="${t[alt[photos.indexOf([13,11,14,26][sub])]]}" fetchpriority="high">
+<body><header>${logo}<nav>${offers.html?'<a class="menu-offers" href="#offers">'+offers.label+'</a>':''}${['suite','gallery','guide','location','contact'].map((k,i)=>'<a href="#'+k+'">'+[t[0],t[1],guideTitle(lang),t[2],t[3]][i]+'</a>').join('')}</nav>${toolbar(lang,path,t,icon)}</header><main><section class="hero">${offers.banner}<img class="back" src="${hero}" alt="${t[alt[photos.indexOf([13,11,14,26][sub])]]}" fetchpriority="high">
 
 <div class="intro"><div class="eyebrow">${icon('pin')}${d.location}</div><h1 class="${sub?'sub':''}">${holiday?offers.title:sub?t[21+sub]:d.title}</h1><p>${holiday?offers.intro:sub?d[route]:d.intro}</p></div>
 <div class="slider"><span>01</span><i></i>05 ${arrows}</div></section>
 <div class="wrap"><form action="https://book.roompanda.com/captain-suite/rooms" id="book"><input type="hidden" name="lang" value="${lang}"><input type="hidden" name="currency" value="EUR">
 ${['checkin','checkout'].map((k,i)=>`<label class="field">${icon('calendar')}<span>${t[i+5]}<b>${t[8]}</b></span>${icon('down')}<input type="date" name="${k}" aria-label="${t[5+i]}" required></label>`).join('')}
 <div class="people"><button class="field" type="button" aria-expanded="false">${icon('guest')}<span>${t[7]}<b>2 ${t[41]}</b></span>${icon('down')}</button><div class="panel" hidden></div></div><input name="adults" type="hidden" value="2"><input name="childrenAge" type="hidden" disabled><button class="cta">${t[9]} ${icon('right')}</button></form>
-${offers.html?'<div class="offer-jump"><a href="#offers">'+offers.label+' ↓</a></div>':''}
 ${section}
 ${offers.html}
 <section class="split" id="suite"><article><small>${t[19]}</small><h2>${d.storyTitle}</h2><p>${d.story}</p><p>${d.amenities}</p><div class="facts">${[...t.slice(15,19),"Wi-Fi","TV 75″",...({el:["Κλιματισμός","Πλυντήριο πιάτων"],en:["Air conditioning","Dishwasher"],de:["Klimaanlage","Geschirrspüler"]})[lang]].map(x=>'<span>'+x+'</span>').join('')}</div></article><img loading="lazy" src="/img/14.webp" alt="${t[31]}"></section>
