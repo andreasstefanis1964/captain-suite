@@ -54,7 +54,9 @@ export async function legacyPage(path,contactCSS,contactLink,credit){
  if(response.status!==200)return new Response('Page unavailable',{status:503})
  return new HTMLRewriter()
   .on('head',{element(e){e.append(contactCSS+`<style>
-    .footer2 .site-credit{text-align:center;padding:18px 16px 76px;background:#123d3c;color:white;font:14px/1.7 sans-serif}
+    section.footer2{background:#0b2949!important}
+    section.footer2 .copyright,section.footer2 a,section.footer2 a.text-primary,section.footer2 a.text-black{color:white!important}
+    .footer2 .site-credit{text-align:center;padding:18px 16px 76px;color:white;font:14px/1.7 sans-serif}
     .footer2 .site-credit a{color:white;text-decoration:underline;text-underline-offset:4px}
   </style>`,{html:true})}})
   .on('section.footer2',{element(e){e.append(credit,{html:true})}})
