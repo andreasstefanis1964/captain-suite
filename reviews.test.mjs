@@ -8,7 +8,8 @@ test('localized Booking summary without empty review cards',()=>{
   const html=render(lang)
   assert.ok(html.includes(count))
   assert.ok(html.includes('nea-smirni2.html#tab-reviews'))
-  assert.ok(!html.includes('class="review-list"'))
+  assert.equal(html.match(/<blockquote lang="en"/g)?.length,4)
+  for(const part of ["2025-08-28","2026-09-28","Lars","local cuisine and culture.","Debra","friendly and helpful.","Nothing","Andreas","I would highly recommend."])assert.ok(html.includes(part))
  }
 })
 test('unabridged text, original language and platform scales',()=>{
