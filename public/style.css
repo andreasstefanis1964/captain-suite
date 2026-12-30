@@ -263,3 +263,16 @@ header a:focus-visible,header button:focus-visible{outline:2px solid #ffdc91;out
  .hero:has(.offer-banner){min-height:600px}
  .hero:has(.offer-banner):has(.sub){min-height:850px}
 }
+
+#reviews{background:#fff;color:var(--navy);margin:clamp(32px,5vw,72px) auto;padding:clamp(18px,4vw,48px);border:1px solid #d6e1ea;border-radius:20px}
+.review-summary,.review-summary a{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.review-summary{justify-content:space-between}
+.review-summary h2{margin:0;font:normal clamp(26px,3vw,42px)/1.2 Georgia,serif}
+.review-summary a{font-weight:650;line-height:1.55}
+.review-summary a:hover span{text-decoration:underline}
+.review-summary strong{background:var(--navy);color:white;padding:10px 14px;border-radius:12px 12px 12px 2px;font-size:20px}
+.review-summary small{color:#486076;font-weight:400}
+.review-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px;margin-top:30px}
+.review-list figure{margin:0;border-top:1px solid #d6e1ea;padding-top:20px}
+.review-list figcaption{font-weight:650}
+.review-list blockquote{margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}

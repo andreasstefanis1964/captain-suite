@@ -1,3 +1,4 @@
+import {guestReviews} from "./reviews.js"
 import {toolbar} from './toolbar.js'
 import {weatherBox,weatherResponse} from "./weather.js"
 import {campaign,offersFor} from './offers.js'
@@ -52,6 +53,7 @@ ${section}
 ${offers.html}
 <section class="split" id="suite"><article><small>${t[19]}</small><h2>${d.storyTitle}</h2><p>${d.story}</p><p>${d.amenities}</p><div class="facts">${[...t.slice(15,19),"Wi-Fi","TV 75″",...({el:["Κλιματισμός","Πλυντήριο πιάτων"],en:["Air conditioning","Dishwasher"],de:["Klimaanlage","Geschirrspüler"]})[lang]].map(x=>'<span>'+x+'</span>').join('')}</div></article><img loading="lazy" src="/img/14.webp" alt="${t[31]}"></section>
 <section id="gallery"><small>${t[1]}</small><h2>${t[20]}</h2><div class="grid">${photos.map((x,i)=>`<button data-index="${i}" ${i>4?'hidden':''}><img loading="lazy" src="${src(x)}" alt="${t[alt[i]]}"></button>`).join('')}</div><button class="more">${t[48]} ↗</button></section>
+${guestReviews(lang,esc)}
 <section class="split" id="neighbourhood"><img loading="lazy" src="/img/17.webp" alt="${d.location}"><article><small>${t[21]}</small><h2>${d.location}</h2><p>${d.area}</p></article></section>
 ${weatherBox(lang)}
 ${guide(lang,data)}
