@@ -8,7 +8,7 @@ for(const lang of ['el','en','de'])test('Guide pins and routes '+lang,()=>{
   const html=guide(lang,data)
   const points=[...html.matchAll(/data-point="([\d.]+),([\d.]+)" data-tags="([^"]+)"/g)]
   assert.match(html,/data-point="37\.9467197,23\.7151247" data-tags="transport"><div><img src="\/locations\/agia-fotini\.webp" alt="[^"]+"/)
-  assert.match(html,/data-point="37\.942775,23\.71386" data-tags="transport"><div><img src="\/postcards\/4183\.svg"/)
+  assert.match(html,/data-point="37\.942775,23\.71386" data-tags="transport"><div><img src="\/locations\/agia-fotini\.webp"[^>]*>.*?class="tram-caption">[^<]+/)
   assert.match(html,/data-point="37\.97186,23\.73119"[^>]*><div><img src="\/locations\/plaka\.webp"/)
   assert.match(html,/data-point="37\.9761,23\.72572"[^>]*><div><img src="\/locations\/monastiraki\.webp"/)
   assert.doesNotMatch(html,/Monastiraki &amp; Plaka|Μοναστηράκι &amp; Πλάκα/)
@@ -20,6 +20,7 @@ for(const lang of ['el','en','de'])test('Guide pins and routes '+lang,()=>{
   assert.match(html,/data-point="37\.97155,23\.72674"[^>]*><div><img src="\/locations\/parthenon\.webp"[^>]*data-popup-src="\/locations\/acropolis\.webp"/)
   assert.match(html,/data-point="37\.9713,23\.73553"[^>]*><div><img src="\/locations\/zappeion\.webp" alt="[^"]+"/)
   assert.match(html,/destination=Aristippou%201%2C%20Kolonaki/)
+  assert.match(html,/data-point="37\.94946,23\.71621"[^>]*><div><img src="\/locations\/nea-smyrni-grove\.webp"/)
   assert.equal(points.length,31)
   assert.equal(new Set(points.map(m=>m[1]+','+m[2])).size,31)
   assert.equal(html.match(/google.com\/maps\/dir/g).length,31)
@@ -55,10 +56,10 @@ test('Guide uses approved local images even with stale CMS photos',async()=>{
   const html=render('en','',{},data)
   assert.doesNotMatch(html,/cdn\.sanity\.io|\/img\/guide\/|\/img\/17\.webp/)
   const ids=new Set(Array.from(html.matchAll(/src="\/postcards\/(\w+)\.svg"/g),m=>m[1]))
-  assert.equal(ids.size,11)
-  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri','glyfada','glyfada-tram','monastiraki-night','parliament-winter','lycabettus-sunset','athens-sunset','parthenon','zappeion']){
+  assert.equal(ids.size,9)
+  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri','glyfada','glyfada-tram','monastiraki-night','parliament-winter','lycabettus-sunset','athens-sunset','parthenon','zappeion','nea-smyrni-grove']){
    const path='/locations/'+name+'.webp'
-   assert.equal(html.split(path).length,2)
+   assert.equal(html.split(path).length,name==='agia-fotini'?3:2)
    const file=readFileSync('public'+path)
    assert.equal(file.toString('ascii',8,12),'WEBP')
    assert.ok(!file.includes('EXIF')&&!file.includes('XMP '))
