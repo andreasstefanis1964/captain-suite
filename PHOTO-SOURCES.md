@@ -2,7 +2,7 @@
 
 The host confirmed ownership of the apartment photographs. The ten published WEBP files under public/img show the apartment and balconies. Offers use these same photos. The neighbourhood section uses the host’s view over Nea Smyrni Square.
 
-The 9 remaining guide illustrations are original SVG scenes in src/postcards.js. They contain no downloaded photographs or external resources. The previous location photographs and the neighbourhood square photo were withdrawn pending documentation of reuse rights. Do not restore them from an earlier deployment or CMS snapshot.
+The 8 remaining guide illustrations are original SVG scenes in src/postcards.js. They contain no downloaded photographs or external resources. The previous location photographs and the neighbourhood square photo were withdrawn pending documentation of reuse rights. Do not restore them from an earlier deployment or CMS snapshot.
 
 For new images keep the source, creator, date and written permission or commercial licence in the private project records before publication.
 
@@ -41,3 +41,4 @@ The host confirmed ownership of the following three photographs for this guide. 
 ## Athens views supplied for the guide
 - saronic-gulf.webp — 4EEDC1D5-2EA4-42D8-BA9A-7911206E2C1E.JPG — 2021-10-01 — Parthenon and Saronic Gulf
 - lycabettus-hill.webp — 3E6E6D46-9DBE-4DF1-9FB7-7BB81DA0CD00.JPG — 2021-10-01 — Lycabettus Hill
+- herodeion.webp — IMG_6418.jpeg — Odeon of Herodes Atticus with the Parthenon

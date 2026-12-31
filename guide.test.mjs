@@ -24,6 +24,7 @@ for(const lang of ['el','en','de'])test('Guide pins and routes '+lang,()=>{
   assert.match(html,/data-point="37\.96907,23\.73968"[^>]*><div><img src="\/locations\/kallimarmaro\.webp" alt="[^"]+"/)
   assert.match(html,/destination=Panathenaic%20Stadium%2C%20Vasileos%20Konstantinou/)
   assert.match(html,/id="places-1"[^]*?class="athens-views">.*saronic-gulf\.webp.*<figcaption>[^<]+.*lycabettus-hill\.webp.*<figcaption>[^<]+/)
+  assert.match(html,/data-point="37\.97076,23\.72458"[^>]*><div><img src="\/locations\/herodeion\.webp" alt="[^"]+"/)
   assert.equal(points.length,32)
   assert.equal(new Set(points.map(m=>m[1]+','+m[2])).size,32)
   assert.equal(html.match(/google.com\/maps\/dir/g).length,32)
@@ -59,8 +60,8 @@ test('Guide uses approved local images even with stale CMS photos',async()=>{
   const html=render('en','',{},data)
   assert.doesNotMatch(html,/cdn\.sanity\.io|\/img\/guide\/|\/img\/17\.webp/)
   const ids=new Set(Array.from(html.matchAll(/src="\/postcards\/(\w+)\.svg"/g),m=>m[1]))
-  assert.equal(ids.size,9)
-  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri','glyfada','glyfada-tram','monastiraki-night','parliament-winter','lycabettus-sunset','athens-sunset','parthenon','zappeion','nea-smyrni-grove','kallimarmaro','saronic-gulf','lycabettus-hill']){
+  assert.equal(ids.size,8)
+  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri','glyfada','glyfada-tram','monastiraki-night','parliament-winter','lycabettus-sunset','athens-sunset','parthenon','zappeion','nea-smyrni-grove','kallimarmaro','saronic-gulf','lycabettus-hill','herodeion']){
    const path='/locations/'+name+'.webp'
    assert.equal(html.split(path).length,name==='agia-fotini'?3:2)
    const file=readFileSync('public'+path)
