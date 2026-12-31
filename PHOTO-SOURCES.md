@@ -2,7 +2,7 @@
 
 The host confirmed ownership of the apartment photographs. The ten published WEBP files under public/img show the apartment and balconies. Offers use these same photos. The neighbourhood section uses the host’s view over Nea Smyrni Square.
 
-The 12 remaining guide illustrations are original SVG scenes in src/postcards.js. They contain no downloaded photographs or external resources. The previous location photographs and the neighbourhood square photo were withdrawn pending documentation of reuse rights. Do not restore them from an earlier deployment or CMS snapshot.
+The 11 remaining guide illustrations are original SVG scenes in src/postcards.js. They contain no downloaded photographs or external resources. The previous location photographs and the neighbourhood square photo were withdrawn pending documentation of reuse rights. Do not restore them from an earlier deployment or CMS snapshot.
 
 For new images keep the source, creator, date and written permission or commercial licence in the private project records before publication.
 
@@ -22,3 +22,4 @@ The host provided these originals as their own photographs for the guide. Only 9
 - glyfada.webp — IMG_3062.jpeg — Shops in Glyfada
 - glyfada-tram.webp — IMG_3069.jpeg — T7 in central Glyfada
 - monastiraki-night.webp — IMG_3049.jpeg — Monastiraki market at night
+- parliament-winter.webp — IMG_5047.jpeg — Hellenic Parliament in winter at Syntagma Square
