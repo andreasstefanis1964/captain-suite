@@ -282,3 +282,7 @@ header a:focus-visible,header button:focus-visible{outline:2px solid #ffdc91;out
 .review-list blockquote strong{display:block;font:600 21px/1.35 Georgia,serif;margin-bottom:12px}
 .review-negative{margin-top:12px}
 .review-negative span{font-size:14px;color:#486076;font-weight:600;margin-right:6px}
+.guide-list .places img[src^="/locations/"]{height:auto;aspect-ratio:16/10}
+img[src="/locations/sounio.webp"]{object-position:center 65%}
+img[src="/locations/academy.webp"]{object-position:center 74%}
+img[src="/locations/nea-smyrni.webp"]{object-position:center 85%}

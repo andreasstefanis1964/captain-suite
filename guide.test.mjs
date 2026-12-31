@@ -35,14 +35,21 @@ for(const lang of ['el','en','de'])test('Header, guide and category controls '+l
 
 import worker from './src/worker.js'
 import {postcard} from './src/postcards.js'
-test('Guide uses local vector artwork even with stale CMS photos',async()=>{
+test('Guide uses approved local images even with stale CMS photos',async()=>{
  const {result}=JSON.parse(readFileSync('preview-data/en.json'))
  for(const place of result.places)place.photo='https://cdn.sanity.io/images/cidc8mlq/production/retired.webp'
  for(const data of [result,undefined]){
   const html=render('en','',{},data)
   assert.doesNotMatch(html,/cdn\.sanity\.io|\/img\/guide\/|\/img\/17\.webp/)
   const ids=new Set(Array.from(html.matchAll(/src="\/postcards\/(\w+)\.svg"/g),m=>m[1]))
-  assert.equal(ids.size,18)
+  assert.equal(ids.size,14)
+  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain']){
+   const path='/locations/'+name+'.webp'
+   assert.equal(html.split(path).length,2)
+   const file=readFileSync('public'+path)
+   assert.equal(file.toString('ascii',8,12),'WEBP')
+   assert.ok(!file.includes('EXIF')&&!file.includes('XMP '))
+  }
   for(const id of ids){
    const svg=postcard(id)
    assert.match(svg,/^<svg .*<\/svg>$/)

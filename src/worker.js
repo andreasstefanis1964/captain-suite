@@ -8,7 +8,7 @@ import {controls,verification} from './measurement.js'
 import {discovery} from './discover.js'
 import {protect,legacyPage} from './security.js'
 import {contentUrl} from './cms.js'
-import {guide,guideTitle} from './guide.js'
+import {guide,guideTitle,hostPhotos} from './guide.js'
 import {arrival} from './arrival.js'
 import content from './content.json' with {type:'json'}
 import {ui} from './ui.js'
@@ -55,7 +55,7 @@ ${offers.html}
 <section class="split" id="suite"><article><small>${t[19]}</small><h2>${d.storyTitle}</h2><p>${d.story}</p><p>${d.amenities}</p><div class="facts">${[...t.slice(15,19),"Wi-Fi","TV 75″",...({el:["Κλιματισμός","Πλυντήριο πιάτων"],en:["Air conditioning","Dishwasher"],de:["Klimaanlage","Geschirrspüler"]})[lang]].map(x=>'<span>'+x+'</span>').join('')}</div></article><img loading="lazy" src="/img/14.webp" alt="${t[31]}"></section>
 <section id="gallery"><small>${t[1]}</small><h2>${t[20]}</h2><div class="grid">${photos.map((x,i)=>`<button data-index="${i}" ${i>4?'hidden':''}><img loading="lazy" src="${src(x)}" alt="${t[alt[i]]}"></button>`).join('')}</div><button class="more">${t[48]} ↗</button></section>
 ${guestReviews(lang,esc)}
-<section class="split" id="neighbourhood"><img loading="lazy" src="/img/25.webp" alt="${t[34]}"><article><small>${t[21]}</small><h2>${d.location}</h2><p>${d.area}</p></article></section>
+<section class="split" id="neighbourhood"><img loading="lazy" src="/locations/${hostPhotos.neighbourhood[0]}.webp" alt="${esc(hostPhotos.neighbourhood[['el','en','de'].indexOf(lang)+1])}"><article><small>${t[21]}</small><h2>${d.location}</h2><p>${d.area}</p></article></section>
 ${weatherBox(lang)}
 ${guide(lang,data)}
 ${arrival(lang,t[45],d.parking)}
