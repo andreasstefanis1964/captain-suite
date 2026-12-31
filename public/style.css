@@ -298,3 +298,8 @@ img[src="/locations/kallimarmaro.webp"]{object-position:center 73%}
 .athens-views img{display:block;width:100%;height:auto;border-radius:10px}
 .athens-views figcaption{font-size:14px;line-height:1.35;color:#425a57;margin-top:6px}
 img[src="/locations/herodeion.webp"]{object-position:center 20%}
+img[src="/locations/snfcc.webp"]{object-position:center 55%}
+img[src="/locations/ermou.webp"]{object-position:center 66%}
+img[src="/locations/syntagma.webp"]{object-position:center 69%}
+.places article>div:has(>img+img){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.guide-list .places article>div:has(>img+img) img{aspect-ratio:1/1}

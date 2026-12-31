@@ -4,6 +4,10 @@ el:['Οδηγός','Από τη γειτονιά στη θάλασσα','Νέα 
 en:['Explore','From the neighbourhood to the sea','Nea Smyrni','Athens','Attica & beaches','on foot','by car','Directions','More places','Show fewer','Distances from the suite are approximate. For pedestrian areas and archaeological sites, driving distances are to a nearby access point.','km','Nea Smyrni takes its name from the refugees from Smyrna who settled here in the 1920s. Life still revolves around the square, from morning visits to the weekly market to late evenings at pavement cafés.','Follow Dionysiou Areopagitou from the Acropolis Museum to the Odeon of Herodes Atticus. For a second walk, start at Syntagma and head down Ermou Street to Monastiraki.','For a quick swim, head to Alimos. For a full day out, follow the coastal road to Vouliagmeni and continue to Cape Sounion. Schinias lies on a separate route in northeastern Attica.'],
 de:['Entdecken','Vom Viertel ans Meer','Nea Smyrni','Athen','Attika & Strände','zu Fuß','mit dem Auto','Route','Weitere Ziele','Weniger anzeigen','Die Entfernungen ab der Suite sind Richtwerte. Bei Fußgängerzonen und Ausgrabungsstätten endet die Autofahrt an einem Zugang in der Nähe.','km','Nea Smyrni verdankt seinen Namen den Flüchtlingen aus Smyrna, die sich hier in den 1920er-Jahren niederließen. Rund um den Platz spielt sich das Leben ab, vom morgendlichen Besuch auf dem Wochenmarkt bis zum Abend im Straßencafé.','Folgen Sie der Dionysiou Areopagitou vom Akropolismuseum bis zum Odeon des Herodes Atticus. Für einen zweiten Spaziergang geht es vom Syntagma-Platz über die Ermou-Straße nach Monastiraki.','Für ein kurzes Bad bietet sich Alimos an. Für einen Tagesausflug fahren Sie die Küste entlang über Vouliagmeni bis zum Kap Sounion. Schinias liegt auf einer anderen Route im Nordosten Attikas.']}
 export const hostPhotos={
+ '80':['snfcc','Το φωτισμένο Κέντρο Πολιτισμού Ίδρυμα Σταύρος Νιάρχος δίπλα στο κανάλι το σούρουπο','The illuminated Stavros Niarchos Foundation Cultural Center beside the canal at dusk','Das beleuchtete Stavros Niarchos Kulturzentrum am Kanal in der Abenddämmerung'],
+ '688':['ermou','Πεζοί και καταστήματα στην οδό Ερμού','Shoppers and storefronts along Ermou Street','Passanten und Geschäfte in der Ermou-Straße'],
+ '463-map':['syntagma','Η Βουλή των Ελλήνων και ο Εθνικός Κήπος από ψηλά','The Hellenic Parliament and National Garden seen from above','Das griechische Parlament und der Nationalgarten von oben'],
+ '677-extra':['monastiraki-square','Η πλατεία Μοναστηρακίου με την Ακρόπολη στο βάθος','Monastiraki Square with the Acropolis in the background','Der Monastiraki-Platz mit der Akropolis im Hintergrund'],
  '72':['herodeion','Οι πέτρινες καμάρες του Ωδείου Ηρώδου Αττικού με τον Παρθενώνα στο βάθος','The stone arches of the Odeon of Herodes Atticus with the Parthenon in the background','Die Steinbögen des Odeons des Herodes Atticus mit dem Parthenon im Hintergrund'],
  gulfView:['saronic-gulf','Ο Παρθενώνας με φόντο τον Σαρωνικό','The Parthenon and the Saronic Gulf','Der Parthenon vor dem Saronischen Golf'],
  hillView:['lycabettus-hill','Ο Λυκαβηττός στο απογευματινό φως','Lycabettus Hill in the afternoon light','Der Lykabettus im Nachmittagslicht'],
@@ -101,10 +105,12 @@ export function guide(l,data){
  const [lat,lon,tags]=pins[item.id]||['','','']
  const photo=hostPhotos[item.id==='4183'?'fotini':item.id]
  const caption=item.id==='4183'?['Στη φωτογραφία η στάση Αγίας Φωτεινής – Πλατεία','Photo of Agia Fotini tram stop by the square','Das Foto zeigt die Haltestelle Agia Fotini am Platz'][idx]:''
+ const extraPhoto=hostPhotos[item.id+'-extra']
+ const secondImage=extraPhoto?`<img src="/locations/${extraPhoto[0]}.webp" alt="${escapeText(extraPhoto[idx+1])}" loading="lazy" decoding="async">`:''
  const mapPhoto=hostPhotos[item.id+'-map']
  const popup=mapPhoto?` data-popup-src="/locations/${mapPhoto[0]}.webp" data-popup-alt="${escapeText(mapPhoto[idx+1])}"`:''
  const urlImage=photo?'/locations/'+photo[0]+'.webp':'/postcards/'+item.id+'.svg'
- const visual=(photo||originals[i].some(row=>row[0]===item.id))?`<div><img src="${urlImage}" alt="${photo?escapeText(photo[idx+1]):''}" loading="lazy" decoding="async"${popup}>${badge}</div>`:''
+ const visual=(photo||originals[i].some(row=>row[0]===item.id))?`<div><img src="${urlImage}" alt="${photo?escapeText(photo[idx+1]):''}" loading="lazy" decoding="async"${popup}>${secondImage}${badge}</div>`:''
  return `<article data-point="${lat},${lon}" data-tags="${tags}">${visual}${caption?'<div class="tram-caption">'+caption+'</div>':''}<h4>${name}</h4><p>${copy}</p><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${t[7]} — ${name}">${t[7]} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" class="locate" hidden aria-label="${m[9]} · ${name}">${short}</button></article>`
  }).join('')}</div></section>`).join('')}
  </div></div>
