@@ -24,3 +24,9 @@ The host provided these originals as their own photographs for the guide. Only 9
 - monastiraki-night.webp — IMG_3049.jpeg — Monastiraki market at night
 - parliament-winter.webp — IMG_5047.jpeg — Hellenic Parliament in winter at Syntagma Square
 - lycabettus-sunset.webp — IMG_6563.jpeg — Sunset from Lycabettus Hill
+
+## Additional host photographs
+The host confirmed ownership of the following three photographs for this guide. Dates are capture dates from the original files.
+- athens-sunset.webp — D8317022-36BB-4167-8F46-1DD984686AC1.JPG — 2020-03-06 — Athens at sunset
+- zappeion.webp — 2AB9FC51-8219-4501-A26E-07E74D85FFB4.JPG — 2021-10-01 — Zappeion Hall
+- parthenon.webp — 4EF03B14-A826-42B2-8673-70340EF3E18D.JPG — 2021-10-01 — Parthenon
