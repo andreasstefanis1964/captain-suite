@@ -27,6 +27,7 @@ export const mapText={
 
 // OSM positions for the extra guide entries. Names and directions are separate from map labels.
 export const extras=[
+ ['plaka',1,37.97186,23.73119,'walk food','Πλάκα','Plaka','Plaka','Από την πλατεία Φιλομούσου Εταιρείας περπατήστε στην οδό Αδριανού και κάντε μια στάση για καφέ στα στενά.','From Filomousou Eterias Square, stroll along Adrianou Street and stop for coffee in a side street.','Vom Filomousou-Eterias-Platz aus schlendern Sie die Adrianou entlang und machen in einer Seitengasse eine Kaffeepause.'],
  ['lefteris',0,37.9471028,23.7119955,'restaurant food','Ο Λευτέρης','O Lefteris','O Lefteris','Σουβλάκι στην Ομήρου 66, κοντά στην πλατεία.','Souvlaki at 66 Omirou, near the square.','Souvlaki in der Omirou 66, nahe dem Platz.'],
  ['amigos',0,37.9450079,23.7122376,'restaurant food','Amigos','Amigos','Amigos','Μεξικάνικη κουζίνα στη Μεγάλου Αλεξάνδρου 70.','Mexican food at 70 Megalou Alexandrou.','Mexikanische Küche in der Megalou Alexandrou 70.'],
  ['pasteria',0,37.9455621,23.7111379,'restaurant food','La Pasteria','La Pasteria','La Pasteria','Ιταλική κουζίνα και ζυμαρικά στην Αδραμυττίου.','Italian cooking and pasta on Adramyttiou Street.','Italienische Küche und Pasta in der Adramyttiou.'],

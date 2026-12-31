@@ -9,10 +9,13 @@ for(const lang of ['el','en','de'])test('Guide pins and routes '+lang,()=>{
   const points=[...html.matchAll(/data-point="([\d.]+),([\d.]+)" data-tags="([^"]+)"/g)]
   assert.match(html,/data-point="37\.9467197,23\.7151247" data-tags="transport"><div><img src="\/locations\/agia-fotini\.webp" alt="[^"]+"/)
   assert.match(html,/data-point="37\.942775,23\.71386" data-tags="transport"><div><img src="\/postcards\/4183\.svg"/)
-  assert.equal(points.length,26)
-  assert.equal(new Set(points.map(m=>m[1]+','+m[2])).size,26)
-  assert.equal(html.match(/google.com\/maps\/dir/g).length,26)
-  assert.equal(html.match(/class="locate"/g).length,26)
+  assert.match(html,/data-point="37\.97186,23\.73119"[^>]*><div><img src="\/locations\/plaka\.webp"/)
+  assert.match(html,/data-point="37\.9761,23\.72572"[^>]*><div><img src="\/locations\/monastiraki\.webp"/)
+  assert.doesNotMatch(html,/Monastiraki &amp; Plaka|Μοναστηράκι &amp; Πλάκα/)
+  assert.equal(points.length,27)
+  assert.equal(new Set(points.map(m=>m[1]+','+m[2])).size,27)
+  assert.equal(html.match(/google.com\/maps\/dir/g).length,27)
+  assert.equal(html.match(/class="locate"/g).length,27)
   assert.ok(!html.includes('undefined'))
   for(const [,lat,lon,tags] of points){
    assert.ok(lat>37&&lat<39&&lon>23&&lon<25)
@@ -44,8 +47,8 @@ test('Guide uses approved local images even with stale CMS photos',async()=>{
   const html=render('en','',{},data)
   assert.doesNotMatch(html,/cdn\.sanity\.io|\/img\/guide\/|\/img\/17\.webp/)
   const ids=new Set(Array.from(html.matchAll(/src="\/postcards\/(\w+)\.svg"/g),m=>m[1]))
-  assert.equal(ids.size,14)
-  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini']){
+  assert.equal(ids.size,12)
+  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri']){
    const path='/locations/'+name+'.webp'
    assert.equal(html.split(path).length,2)
    const file=readFileSync('public'+path)
