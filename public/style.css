@@ -292,3 +292,8 @@ img[src="/locations/lycabettus-sunset.webp"]{object-position:center 32%}
 img[src="/locations/zappeion.webp"]{object-position:center 87%}
 .places .tram-caption{font-size:13px;line-height:1.4;color:#526561}
 img[src="/locations/kallimarmaro.webp"]{object-position:center 73%}
+.athens-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.destinations>p[hidden]+.athens-views{display:none}
+.athens-views figure{margin:0}
+.athens-views img{display:block;width:100%;height:auto;border-radius:10px}
+.athens-views figcaption{font-size:14px;line-height:1.35;color:#425a57;margin-top:6px}

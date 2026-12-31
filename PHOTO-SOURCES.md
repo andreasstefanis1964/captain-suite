@@ -37,3 +37,7 @@ The host confirmed ownership of the following three photographs for this guide. 
 
 ## Panathenaic Stadium
 - kallimarmaro.webp — A6008E03-A7D7-4728-9A66-A2871D45F352.JPG — 2021-10-01 — Supplied by host for the Athens guide.
+
+## Athens views supplied for the guide
+- saronic-gulf.webp — 4EEDC1D5-2EA4-42D8-BA9A-7911206E2C1E.JPG — 2021-10-01 — Parthenon and Saronic Gulf
+- lycabettus-hill.webp — 3E6E6D46-9DBE-4DF1-9FB7-7BB81DA0CD00.JPG — 2021-10-01 — Lycabettus Hill
