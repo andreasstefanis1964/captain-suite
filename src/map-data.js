@@ -7,7 +7,7 @@ export const pins={
  '6503':[37.96845,23.72852,'museum culture'],
  '463':[37.97548,23.7348,'walk culture'],
  '72':[37.97076,23.72458,'culture'],
- '677':[37.9761,23.72572,'walk food'],
+ '677':[37.9761,23.72572,'walk food shopping'],
  '688':[37.9763,23.72855,'walk culture'],
  '35':[37.98025,23.73482,'culture walk'],
  '79':[37.9756,23.7494,'museum culture'],
@@ -27,6 +27,8 @@ export const mapText={
 
 // OSM positions for the extra guide entries. Names and directions are separate from map labels.
 export const extras=[
+ ['glyfada',2,37.86018,23.75428,'food shopping walk','Γλυφάδα · Ψώνια και φαγητό','Glyfada · Shopping and dining','Glyfada · Einkaufen und Essen','Ξεκινήστε από την πλατεία Εσπερίδων για ψώνια στην Αγγέλου Μεταξά. Στα γύρω στενά θα βρείτε καφέ και εστιατόρια.','Start at Esperidon Square and browse the shops along Angelou Metaxa. Explore the side streets for cafés and restaurants.','Starten Sie am Esperidon-Platz und bummeln Sie durch die Geschäfte der Angelou Metaxa. In den Seitenstraßen finden Sie Cafés und Restaurants.'],
+ ['glyfadaTram',2,37.86777,23.7384,'sea transport walk','Γλυφάδα · Με το τραμ για μπάνιο','Glyfada · Take the tram to the beach','Glyfada · Mit der Tram zum Strand','Από την πλατεία Εσπερίδων πάρτε το Τ7 προς Πειραιά. Κατεβείτε στη στάση «Παραλία Γλυφάδας» για μπάνιο ή βόλτα στη θάλασσα.','From Esperidon Square, take the T7 towards Piraeus. Get off at Paralia Glyfadas for a swim or a walk by the sea.','Nehmen Sie am Esperidon-Platz die T7 Richtung Piräus. Steigen Sie an der Haltestelle Paralia Glyfadas aus, um zu schwimmen oder am Meer spazieren zu gehen.'],
  ['plaka',1,37.97186,23.73119,'walk food','Πλάκα','Plaka','Plaka','Από την πλατεία Φιλομούσου Εταιρείας περπατήστε στην οδό Αδριανού και κάντε μια στάση για καφέ στα στενά.','From Filomousou Eterias Square, stroll along Adrianou Street and stop for coffee in a side street.','Vom Filomousou-Eterias-Platz aus schlendern Sie die Adrianou entlang und machen in einer Seitengasse eine Kaffeepause.'],
  ['lefteris',0,37.9471028,23.7119955,'restaurant food','Ο Λευτέρης','O Lefteris','O Lefteris','Σουβλάκι στην Ομήρου 66, κοντά στην πλατεία.','Souvlaki at 66 Omirou, near the square.','Souvlaki in der Omirou 66, nahe dem Platz.'],
  ['amigos',0,37.9450079,23.7122376,'restaurant food','Amigos','Amigos','Amigos','Μεξικάνικη κουζίνα στη Μεγάλου Αλεξάνδρου 70.','Mexican food at 70 Megalou Alexandrou.','Mexikanische Küche in der Megalou Alexandrou 70.'],
@@ -42,6 +44,7 @@ export const categories={
  all:['Όλα','All','Alle'],
  culture:['Αξιοθέατα','Sights','Sehenswürdigkeiten'],
  museum:['Μουσεία','Museums','Museen'],
+ shopping:['Ψώνια','Shopping','Einkaufen'],
  sea:['Παραλίες','Beaches','Strände'],
  restaurant:['Εστιατόρια','Restaurants','Restaurants'],
  walk:['Περίπατοι','Walks','Spaziergänge'],

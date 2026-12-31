@@ -19,3 +19,6 @@ The host provided these originals as their own photographs for the guide. Only 9
 - monastiraki.webp — IMG_3024.jpeg — View of the Acropolis from Monastiraki
 - plaka.webp — IMG_3003.jpeg — Street in Plaka, Athens
 - kavouri.webp — IMG_3612.jpeg — Kavouri Beach in Vouliagmeni
+- glyfada.webp — IMG_3062.jpeg — Shops in Glyfada
+- glyfada-tram.webp — IMG_3069.jpeg — T7 in central Glyfada
+- monastiraki-night.webp — IMG_3049.jpeg — Monastiraki market at night

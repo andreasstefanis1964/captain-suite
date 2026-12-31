@@ -194,7 +194,10 @@ f.onsubmit=e=>{if(!validAges()){e.preventDefault();return}}
   if(image&&canvas.clientHeight>400){
    const photo=image.cloneNode()
    photo.loading='eager'
-   photo.alt=''
+   if(image.dataset.popupSrc){
+    photo.src=image.dataset.popupSrc
+    photo.alt=image.dataset.popupAlt
+   }else photo.alt=''
    content.append(photo)
   }
   content.append(title,card.querySelector('p').cloneNode(true),card.querySelector('a').cloneNode(true))
