@@ -2,7 +2,7 @@
 
 The host confirmed ownership of the apartment photographs. The ten published WEBP files under public/img show the apartment and balconies. Offers use these same photos. The neighbourhood section uses the host’s view over Nea Smyrni Square.
 
-The 5 remaining guide illustrations are original SVG scenes in src/postcards.js. They contain no downloaded photographs or external resources. The previous location photographs and the neighbourhood square photo were withdrawn pending documentation of reuse rights. Do not restore them from an earlier deployment or CMS snapshot.
+The 4 remaining guide illustrations are original SVG scenes in src/postcards.js. They contain no downloaded photographs or external resources. The previous location photographs and the neighbourhood square photo were withdrawn pending documentation of reuse rights. Do not restore them from an earlier deployment or CMS snapshot.
 
 For new images keep the source, creator, date and written permission or commercial licence in the private project records before publication.
 
@@ -11,6 +11,7 @@ For new images keep the source, creator, date and written permission or commerci
 The host provided these originals as their own photographs for the guide. Only 720px or 960px WebP copies without EXIF and XMP are included.
 
 - sounio.webp — 20240218_DJI_0887_1.jpeg — Temple of Poseidon
+- national-gallery.webp — IMG_0079.jpeg — 2021-05-02 — National Gallery entrance at dusk
 - academy.webp — IMG_0035.jpeg — Academy of Athens
 - acropolis.webp — IMG_0063.jpeg — Acropolis and Parthenon
 - nea-smyrni.webp — IMG_0504.jpeg — Nea Smyrni Square from above

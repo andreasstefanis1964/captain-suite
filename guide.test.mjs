@@ -64,10 +64,11 @@ test('Guide uses approved local images even with stale CMS photos',async()=>{
   const html=render('en','',{},data)
   assert.doesNotMatch(html,/cdn\.sanity\.io|\/img\/guide\/|\/img\/17\.webp/)
   const ids=new Set(Array.from(html.matchAll(/src="\/postcards\/(\w+)\.svg"/g),m=>m[1]))
-  assert.equal(ids.size,5)
+  assert.equal(ids.size,4)
+  assert.ok(html.includes('src="/locations/national-gallery.webp" alt="'))
   assert.ok(html.includes('Alimos - panoramio (13)</a> © Mister No'))
   assert.ok(html.includes('https://creativecommons.org/licenses/by/3.0/'))
-  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri','glyfada','glyfada-tram','monastiraki-night','parliament-winter','lycabettus-sunset','athens-sunset','parthenon','zappeion','nea-smyrni-grove','kallimarmaro','saronic-gulf','lycabettus-hill','herodeion','snfcc','ermou','syntagma','monastiraki-square','alimos-beach']){
+  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri','glyfada','glyfada-tram','monastiraki-night','parliament-winter','lycabettus-sunset','athens-sunset','parthenon','zappeion','nea-smyrni-grove','kallimarmaro','saronic-gulf','lycabettus-hill','herodeion','snfcc','ermou','syntagma','monastiraki-square','alimos-beach','national-gallery']){
    const path='/locations/'+name+'.webp'
    assert.equal(html.split(path).length,name==='agia-fotini'?3:2)
    const file=readFileSync('public'+path)
