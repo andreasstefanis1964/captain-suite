@@ -36,13 +36,11 @@ export function guide(l,data){
   if(region?.intro)t[12+i]=escapeText(region.intro)
   if(!Array.isArray(data?.places))return originals[i].map(item=>{
    const [name,copy]=item[n].split('|')
-   return {id:item[0],name,copy,meters:Math.round(item[1]*1000),walking:i===0,target:item[2],photo:'/img/guide/'+item[0]+'.webp'}
+   return {id:item[0],name,copy,meters:Math.round(item[1]*1000),walking:i===0,target:item[2]}
   })
   return data.places.filter(p=>p.category===category&&p.name).map(p=>{
    const id=p._id.replace(/^guide-/,'')
-   const fallback=originals.flat().some(row=>row[0]===id)?'/img/guide/'+id+'.webp':'/img/17.webp'
-   const photo=p.photo?.startsWith('https://cdn.sanity.io/images/cidc8mlq/production/')?p.photo+'?w=900&fit=max&auto=format':fallback
-   return {...p,id,photo,fallback,walking:p.walking??i===0}
+   return {...p,id,walking:p.walking??i===0}
   })
  })
  const idx=n-3
@@ -71,7 +69,7 @@ export function guide(l,data){
  const badge=Number.isFinite(meters)&&meters>=0?`<span>≈ ${dist} · ${t[item.walking?5:6]}</span>`:''
  const url='https://www.google.com/maps/dir/?api=1&amp;origin=37.9433427,23.7205627&amp;destination='+encodeURIComponent(item.target||item.name)+'&amp;travelmode='+(item.walking?'walking':item.transit?'transit':'driving')
  const [lat,lon,tags]=pins[item.id]||['','','']
- const visual=item.photo?`<div><img src="${escapeText(item.photo)}" data-local="${item.fallback||item.photo}" alt="${name}" loading="lazy" decoding="async">${badge}</div>`:''
+ const visual=originals[i].some(row=>row[0]===item.id)?`<div><img src="/postcards/${item.id}.svg" alt="" loading="lazy" decoding="async">${badge}</div>`:''
  return `<article data-point="${lat},${lon}" data-tags="${tags}">${visual}<h4>${name}</h4><p>${copy}</p><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${t[7]} — ${name}">${t[7]} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" class="locate" hidden aria-label="${m[9]} · ${name}">${short}</button></article>`
  }).join('')}</div></section>`).join('')}
  </div></div>

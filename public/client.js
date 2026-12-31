@@ -291,11 +291,6 @@ f.onsubmit=e=>{if(!validAges()){e.preventDefault();return}}
   observer.observe($('#guide'))
  }else init()
 }
-all('.places img[data-local]').forEach(img=>{
- const fallback=()=>{if(img.getAttribute('src')!==img.dataset.local)img.src=img.dataset.local}
- img.addEventListener('error',fallback,{once:true})
- if(img.complete&&!img.naturalWidth)fallback()
-})
 // Named, non-personal campaign links only. No cookie, click ID or visitor identifier.
 const channels=new Map([['partners',['local_partners','referral']],['company',['corporate','referral']],['return',['returning_guests','email']],['instagram',['instagram','social']],['facebook',['facebook','social']],['search',['google','cpc']]])
 const via=new URLSearchParams(location.search).get('via')

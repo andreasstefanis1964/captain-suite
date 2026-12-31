@@ -1,3 +1,4 @@
+import {postcard} from './postcards.js'
 import {guestReviews} from "./reviews.js"
 import {toolbar} from './toolbar.js'
 import {weatherBox,weatherResponse} from "./weather.js"
@@ -54,7 +55,7 @@ ${offers.html}
 <section class="split" id="suite"><article><small>${t[19]}</small><h2>${d.storyTitle}</h2><p>${d.story}</p><p>${d.amenities}</p><div class="facts">${[...t.slice(15,19),"Wi-Fi","TV 75″",...({el:["Κλιματισμός","Πλυντήριο πιάτων"],en:["Air conditioning","Dishwasher"],de:["Klimaanlage","Geschirrspüler"]})[lang]].map(x=>'<span>'+x+'</span>').join('')}</div></article><img loading="lazy" src="/img/14.webp" alt="${t[31]}"></section>
 <section id="gallery"><small>${t[1]}</small><h2>${t[20]}</h2><div class="grid">${photos.map((x,i)=>`<button data-index="${i}" ${i>4?'hidden':''}><img loading="lazy" src="${src(x)}" alt="${t[alt[i]]}"></button>`).join('')}</div><button class="more">${t[48]} ↗</button></section>
 ${guestReviews(lang,esc)}
-<section class="split" id="neighbourhood"><img loading="lazy" src="/img/17.webp" alt="${d.location}"><article><small>${t[21]}</small><h2>${d.location}</h2><p>${d.area}</p></article></section>
+<section class="split" id="neighbourhood"><img loading="lazy" src="/img/25.webp" alt="${t[34]}"><article><small>${t[21]}</small><h2>${d.location}</h2><p>${d.area}</p></article></section>
 ${weatherBox(lang)}
 ${guide(lang,data)}
 ${arrival(lang,t[45],d.parking)}
@@ -72,6 +73,14 @@ if(!lang)return Response.redirect(u.origin+'/el/'+u.search,302)
 if(!langs.includes(lang)||!(routes.includes(route)||route===campaign)||u.pathname.split('/').filter(Boolean).length>2){
  if(['/privacy-policy.html','/page2.html'].includes(u.pathname))return legacyPage(u.pathname,contactCSS,whatsapp('en','floating'),siteCredit('en'))
  if(['/policy.html','/terms.html'].includes(u.pathname))return Response.redirect(u.origin+(u.pathname==='/terms.html'?'/page2.html':'/privacy-policy.html'),301)
+ const art=u.pathname.match(/^\/postcards\/([a-z0-9]+)\.svg$/)
+ if(art){
+  const svg=postcard(art[1])
+  if(svg)return new Response(svg,{headers:{'Content-Type':'image/svg+xml','Cache-Control':'public,max-age=86400'}})
+ }
+ let path
+ try{path=decodeURIComponent(u.pathname)}catch{return new Response(null,{status:400})}
+ if(/^\/img\/guide\//i.test(path)||(/^\/assets\/images\//i.test(path)&&!/^\/assets\/images\/(logo-captains-suite-dark-blue-128x128-1|logo-transparent-captains-suite-303x303)\.(png|webp)$/.test(path)))return new Response(null,{status:410})
  if(u.hostname==='captain-suite.com' && /^\/assets\/[a-zA-Z0-9._/-]+\.(css|woff2?|ttf|webp|png|jpe?g|gif|ico)$/i.test(u.pathname)){
   return fetch(u.origin+u.pathname,{redirect:'manual'})
  }

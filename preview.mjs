@@ -1,3 +1,4 @@
+import {postcard} from './src/postcards.js'
 import {weatherResponse} from './src/weather.js'
 import {asset} from './assets.mjs'
 import {createServer} from 'node:http'
@@ -20,6 +21,8 @@ createServer(async(req,res)=>{
   const html=render(lang,route,result.suite||{},result)
   return res.writeHead(200,{'Content-Type':'text/html;charset=utf-8'}).end(html)
  }
+ const art=path.match(/^\/postcards\/([a-z0-9]+)\.svg$/)
+ if(art&&postcard(art[1]))return res.writeHead(200,{'Content-Type':'image/svg+xml'}).end(postcard(art[1]))
  const type=types[extname(path)]
  if(type && /^\/[a-zA-Z0-9_/-]+\.[a-z0-9]+$/.test(path)){
   try{
