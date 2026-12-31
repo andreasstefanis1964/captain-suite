@@ -21,10 +21,12 @@ for(const lang of ['el','en','de'])test('Guide pins and routes '+lang,()=>{
   assert.match(html,/data-point="37\.9713,23\.73553"[^>]*><div><img src="\/locations\/zappeion\.webp" alt="[^"]+"/)
   assert.match(html,/destination=Aristippou%201%2C%20Kolonaki/)
   assert.match(html,/data-point="37\.94946,23\.71621"[^>]*><div><img src="\/locations\/nea-smyrni-grove\.webp"/)
-  assert.equal(points.length,31)
-  assert.equal(new Set(points.map(m=>m[1]+','+m[2])).size,31)
-  assert.equal(html.match(/google.com\/maps\/dir/g).length,31)
-  assert.equal(html.match(/class="locate"/g).length,31)
+  assert.match(html,/data-point="37\.96907,23\.73968"[^>]*><div><img src="\/locations\/kallimarmaro\.webp" alt="[^"]+"/)
+  assert.match(html,/destination=Panathenaic%20Stadium%2C%20Vasileos%20Konstantinou/)
+  assert.equal(points.length,32)
+  assert.equal(new Set(points.map(m=>m[1]+','+m[2])).size,32)
+  assert.equal(html.match(/google.com\/maps\/dir/g).length,32)
+  assert.equal(html.match(/class="locate"/g).length,32)
   assert.ok(!html.includes('undefined'))
   for(const [,lat,lon,tags] of points){
    assert.ok(lat>37&&lat<39&&lon>23&&lon<25)
@@ -57,7 +59,7 @@ test('Guide uses approved local images even with stale CMS photos',async()=>{
   assert.doesNotMatch(html,/cdn\.sanity\.io|\/img\/guide\/|\/img\/17\.webp/)
   const ids=new Set(Array.from(html.matchAll(/src="\/postcards\/(\w+)\.svg"/g),m=>m[1]))
   assert.equal(ids.size,9)
-  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri','glyfada','glyfada-tram','monastiraki-night','parliament-winter','lycabettus-sunset','athens-sunset','parthenon','zappeion','nea-smyrni-grove']){
+  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri','glyfada','glyfada-tram','monastiraki-night','parliament-winter','lycabettus-sunset','athens-sunset','parthenon','zappeion','nea-smyrni-grove','kallimarmaro']){
    const path='/locations/'+name+'.webp'
    assert.equal(html.split(path).length,name==='agia-fotini'?3:2)
    const file=readFileSync('public'+path)

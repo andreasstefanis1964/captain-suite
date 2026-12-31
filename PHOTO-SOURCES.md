@@ -34,3 +34,6 @@ The host confirmed ownership of the following three photographs for this guide. 
 ## Nea Smyrni guide updates
 - nea-smyrni-grove.webp — Papatrexas, original upload 2006-09-12, released into the public domain by the author. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Grove_(Alsos)_of_NeaSmyrni,_Attica,_Greece.jpg). Original and licence record retained in PhotoLicenses/grove.jpg and grove.html. Resized and converted to WebP.
 - IMG_4183.jpeg also illustrates the Megalou Alexandrou card with a caption identifying the pictured stop as Agia Fotini.
+
+## Panathenaic Stadium
+- kallimarmaro.webp — A6008E03-A7D7-4728-9A66-A2871D45F352.JPG — 2021-10-01 — Supplied by host for the Athens guide.
