@@ -4,6 +4,7 @@ el:['Οδηγός','Από τη γειτονιά στη θάλασσα','Νέα 
 en:['Explore','From the neighbourhood to the sea','Nea Smyrni','Athens','Attica & beaches','on foot','by car','Directions','More places','Show fewer','Distances from the suite are approximate. For pedestrian areas and archaeological sites, driving distances are to a nearby access point.','km','Nea Smyrni takes its name from the refugees from Smyrna who settled here in the 1920s. Life still revolves around the square, from morning visits to the weekly market to late evenings at pavement cafés.','Follow Dionysiou Areopagitou from the Acropolis Museum to the Odeon of Herodes Atticus. For a second walk, start at Syntagma and head down Ermou Street to Monastiraki.','For a quick swim, head to Alimos. For a full day out, follow the coastal road to Vouliagmeni and continue to Cape Sounion. Schinias lies on a separate route in northeastern Attica.'],
 de:['Entdecken','Vom Viertel ans Meer','Nea Smyrni','Athen','Attika & Strände','zu Fuß','mit dem Auto','Route','Weitere Ziele','Weniger anzeigen','Die Entfernungen ab der Suite sind Richtwerte. Bei Fußgängerzonen und Ausgrabungsstätten endet die Autofahrt an einem Zugang in der Nähe.','km','Nea Smyrni verdankt seinen Namen den Flüchtlingen aus Smyrna, die sich hier in den 1920er-Jahren niederließen. Rund um den Platz spielt sich das Leben ab, vom morgendlichen Besuch auf dem Wochenmarkt bis zum Abend im Straßencafé.','Folgen Sie der Dionysiou Areopagitou vom Akropolismuseum bis zum Odeon des Herodes Atticus. Für einen zweiten Spaziergang geht es vom Syntagma-Platz über die Ermou-Straße nach Monastiraki.','Für ein kurzes Bad bietet sich Alimos an. Für einen Tagesausflug fahren Sie die Küste entlang über Vouliagmeni bis zum Kap Sounion. Schinias liegt auf einer anderen Route im Nordosten Attikas.']}
 export const hostPhotos={
+ lycabettus:['lycabettus-sunset','Η Ακρόπολη και ο Σαρωνικός στο ηλιοβασίλεμα από τον Λυκαβηττό','The Acropolis and the Saronic Gulf at sunset from Lycabettus Hill','Blick vom Lykabettus auf die Akropolis und den Saronischen Golf bei Sonnenuntergang'],
  '463':['parliament-winter','Αθήνα τον χειμώνα – Η Βουλή των Ελλήνων με χιόνι στο Σύνταγμα','Athens in winter – Snow in front of the Hellenic Parliament at Syntagma Square','Athen im Winter – Schnee vor dem griechischen Parlament am Syntagma-Platz'],
  glyfada:['glyfada','Βιτρίνες και πεζοί στην αγορά της Γλυφάδας','Shoppers and shop windows in central Glyfada','Passanten und Schaufenster im Zentrum von Glyfada'],
  glyfadaTram:['glyfada-tram','Το πορτοκαλί τραμ Τ7 περνά από το κέντρο της Γλυφάδας','The orange T7 tram passing through central Glyfada','Die orangefarbene T7 im Zentrum von Glyfada'],
@@ -64,7 +65,7 @@ export function guide(l,data){
  const [every,expand,close,short,results]=mapActions[idx]
  for(const row of extras){
   const [id,area,lat,lon,tags]=row
-  groups[area].push({id,name:row[5+idx],copy:row[8+idx],target:lat+','+lon,walking:area===0,transit:area===1&&tags==='transport'})
+  groups[area].push({id,name:row[5+idx],copy:row[8+idx],target:row[11]||lat+','+lon,walking:area===0,transit:area===1&&tags==='transport'})
  }
  const m=mapText[l]
  return `<section class="explore" id="guide"><small>${t[0]}</small><h2>${m[0]}</h2>

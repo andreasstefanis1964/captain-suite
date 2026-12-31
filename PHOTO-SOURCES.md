@@ -23,3 +23,4 @@ The host provided these originals as their own photographs for the guide. Only 9
 - glyfada-tram.webp — IMG_3069.jpeg — T7 in central Glyfada
 - monastiraki-night.webp — IMG_3049.jpeg — Monastiraki market at night
 - parliament-winter.webp — IMG_5047.jpeg — Hellenic Parliament in winter at Syntagma Square
+- lycabettus-sunset.webp — IMG_6563.jpeg — Sunset from Lycabettus Hill
