@@ -15,3 +15,4 @@ The host provided these originals as their own photographs for the guide. Only 9
 - acropolis.webp — IMG_0063.jpeg — Acropolis and Parthenon
 - nea-smyrni.webp — IMG_0504.jpeg — Nea Smyrni Square from above
 - fountain.webp — IMG_4185.jpeg — Fountain in Nea Smyrni Square
+- agia-fotini.webp — IMG_4183.jpeg — Agia Fotini tram stop by Nea Smyrni Square

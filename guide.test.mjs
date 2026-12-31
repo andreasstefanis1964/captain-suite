@@ -7,6 +7,8 @@ for(const lang of ['el','en','de'])test('Guide pins and routes '+lang,()=>{
  for(const data of [result,undefined]){
   const html=guide(lang,data)
   const points=[...html.matchAll(/data-point="([\d.]+),([\d.]+)" data-tags="([^"]+)"/g)]
+  assert.match(html,/data-point="37\.9467197,23\.7151247" data-tags="transport"><div><img src="\/locations\/agia-fotini\.webp" alt="[^"]+"/)
+  assert.match(html,/data-point="37\.942775,23\.71386" data-tags="transport"><div><img src="\/postcards\/4183\.svg"/)
   assert.equal(points.length,26)
   assert.equal(new Set(points.map(m=>m[1]+','+m[2])).size,26)
   assert.equal(html.match(/google.com\/maps\/dir/g).length,26)
@@ -43,7 +45,7 @@ test('Guide uses approved local images even with stale CMS photos',async()=>{
   assert.doesNotMatch(html,/cdn\.sanity\.io|\/img\/guide\/|\/img\/17\.webp/)
   const ids=new Set(Array.from(html.matchAll(/src="\/postcards\/(\w+)\.svg"/g),m=>m[1]))
   assert.equal(ids.size,14)
-  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain']){
+  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini']){
    const path='/locations/'+name+'.webp'
    assert.equal(html.split(path).length,2)
    const file=readFileSync('public'+path)
