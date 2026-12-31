@@ -8,7 +8,7 @@ For new images keep the source, creator, date and written permission or commerci
 
 ## Host photographs in public/locations · 2026-12-31
 
-The host provided these originals as their own photographs for the guide. Only 960px WebP copies without EXIF and XMP are included.
+The host provided these originals as their own photographs for the guide. Only 720px or 960px WebP copies without EXIF and XMP are included.
 
 - sounio.webp — 20240218_DJI_0887_1.jpeg — Temple of Poseidon
 - academy.webp — IMG_0035.jpeg — Academy of Athens
