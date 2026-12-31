@@ -199,6 +199,8 @@ f.onsubmit=e=>{if(!validAges()){e.preventDefault();return}}
     photo.alt=image.dataset.popupAlt
    }else photo.alt=''
    content.append(photo)
+   const credit=card.querySelector('.photo-credit')
+   if(credit)content.append(credit.cloneNode(true))
   }
   content.append(title,card.querySelector('p').cloneNode(true),card.querySelector('a').cloneNode(true))
   L.popup({offset:[0,-15],maxWidth:Math.min(240,canvas.clientWidth-70),autoPanPaddingTopLeft:[16,54]}).setLatLng(coords).setContent(content).openOn(map)

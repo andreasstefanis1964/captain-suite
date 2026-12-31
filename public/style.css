@@ -303,3 +303,6 @@ img[src="/locations/ermou.webp"]{object-position:center 66%}
 img[src="/locations/syntagma.webp"]{object-position:center 69%}
 .places article>div:has(>img+img){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .guide-list .places article>div:has(>img+img) img{aspect-ratio:1/1}
+
+.guide-list .places .photo-credit,#atlas .photo-credit{font-size:12px;line-height:1.45;color:#526566;margin:3px 0}
+.guide-list .places .photo-credit a,#atlas .photo-credit a{display:inline;font:inherit;text-decoration:underline;border:0;padding:0}

@@ -2,7 +2,7 @@
 
 The host confirmed ownership of the apartment photographs. The ten published WEBP files under public/img show the apartment and balconies. Offers use these same photos. The neighbourhood section uses the host’s view over Nea Smyrni Square.
 
-The 6 remaining guide illustrations are original SVG scenes in src/postcards.js. They contain no downloaded photographs or external resources. The previous location photographs and the neighbourhood square photo were withdrawn pending documentation of reuse rights. Do not restore them from an earlier deployment or CMS snapshot.
+The 5 remaining guide illustrations are original SVG scenes in src/postcards.js. They contain no downloaded photographs or external resources. The previous location photographs and the neighbourhood square photo were withdrawn pending documentation of reuse rights. Do not restore them from an earlier deployment or CMS snapshot.
 
 For new images keep the source, creator, date and written permission or commercial licence in the private project records before publication.
 
@@ -46,3 +46,6 @@ The host confirmed ownership of the following three photographs for this guide. 
 - ermou.webp — IMG_2956.jpeg — Ermou Street
 - syntagma.webp — IMG_0468.jpeg — Parliament and National Garden
 - monastiraki-square.webp — IMG_0677.jpeg — Monastiraki Square
+
+## Alimos Beach
+- alimos-beach.webp — Alimos - panoramio (13), Mister No, 2014-05-05. https://commons.wikimedia.org/wiki/File:Alimos_-_panoramio_(13).jpg — CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ — resized and converted to WebP. Source and licence archived in PhotoLicenses/alimos.jpg and alimos.html.
