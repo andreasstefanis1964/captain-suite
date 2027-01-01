@@ -6,6 +6,23 @@ for(const lang of ['el','en','de'])test('Guide pins and routes '+lang,()=>{
  const {result}=JSON.parse(readFileSync('preview-data/'+lang+'.json'))
  for(const data of [result,undefined]){
   const html=guide(lang,data)
+  const cards=html.split('<article data-point=').slice(1).map(s=>s.split('</article>')[0])
+  assert.equal(cards.length,32)
+  for(const card of cards){
+   assert.match(card,/<img src="\/locations\/[^"]+\.webp" alt="[^"]+"/)
+   if(card.includes('data-tags="restaurant food"'))assert.match(card,/<div class="photo-credit"><b>[^<]+<\/b>/)
+  }
+  for(const [file,author,license] of [
+   ['national-archaeological-museum','Yair-haklai','licenses/by-sa/4.0'],
+   ['megalou-alexandrou','Argybz','licenses/by-sa/4.0'],
+   ['souvlaki','Andrew Davidoff','licenses/by-sa/2.0'],
+   ['taco','VinaConstanze','publicdomain/zero/1.0'],
+   ['carbonara','Amin','licenses/by-sa/4.0']
+  ]){
+   const card=cards.find(c=>c.includes('/locations/'+file+'.webp'))
+   assert.ok(card.includes(author) && card.includes('https://creativecommons.org/'+license+'/'))
+   assert.ok(card.includes('https://commons.wikimedia.org/wiki/File:'))
+  }
   for(const [point,file,source] of [
    ['37.9688593,23.7295312','akropoli-metro','Akropoli_metro_station_entrance_Makrygianni.jpg'],
    ['37.9576705,23.7283724','neos-kosmos-metro','Neos_Kosmos_metro_platforms.jpg']
@@ -29,7 +46,7 @@ for(const lang of ['el','en','de'])test('Guide pins and routes '+lang,()=>{
   }
   const points=[...html.matchAll(/data-point="([\d.]+),([\d.]+)" data-tags="([^"]+)"/g)]
   assert.match(html,/data-point="37\.9467197,23\.7151247" data-tags="transport"><div><img src="\/locations\/agia-fotini\.webp" alt="[^"]+"/)
-  assert.match(html,/data-point="37\.942775,23\.71386" data-tags="transport"><div><img src="\/locations\/agia-fotini\.webp"[^>]*>.*?class="tram-caption">[^<]+/)
+  assert.match(html,/data-point="37\.942775,23\.71386" data-tags="transport"><div><img src="\/locations\/megalou-alexandrou\.webp"/)
   assert.match(html,/data-point="37\.97186,23\.73119"[^>]*><div><img src="\/locations\/plaka\.webp"/)
   assert.match(html,/data-point="37\.9761,23\.72572"[^>]*><div><img src="\/locations\/monastiraki\.webp"/)
   assert.doesNotMatch(html,/Monastiraki &amp; Plaka|Μοναστηράκι &amp; Πλάκα/)
@@ -90,9 +107,9 @@ test('Guide uses approved local images even with stale CMS photos',async()=>{
   assert.ok(html.includes('src="/locations/national-gallery.webp" alt="'))
   assert.ok(html.includes('Alimos - panoramio (13)</a> © Mister No'))
   assert.ok(html.includes('https://creativecommons.org/licenses/by/3.0/'))
-  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri','glyfada','glyfada-tram','monastiraki-night','parliament-winter','lycabettus-sunset','athens-sunset','parthenon','zappeion','nea-smyrni-grove','kallimarmaro','saronic-gulf','lycabettus-hill','herodeion','snfcc','ermou','syntagma','monastiraki-square','alimos-beach','national-gallery','acropolis-museum','syntagma-metro','akropoli-metro','neos-kosmos-metro','astir','lake','schinias']){
+  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri','glyfada','glyfada-tram','monastiraki-night','parliament-winter','lycabettus-sunset','athens-sunset','parthenon','zappeion','nea-smyrni-grove','kallimarmaro','saronic-gulf','lycabettus-hill','herodeion','snfcc','ermou','syntagma','monastiraki-square','alimos-beach','national-gallery','acropolis-museum','syntagma-metro','akropoli-metro','neos-kosmos-metro','national-archaeological-museum','megalou-alexandrou','souvlaki','taco','carbonara','astir','lake','schinias']){
    const path='/locations/'+name+'.webp'
-   assert.equal(html.split(path).length,name==='agia-fotini'?3:2)
+   assert.equal(html.split(path).length,2)
    const file=readFileSync('public'+path)
    assert.equal(file.toString('ascii',8,12),'WEBP')
    assert.ok(!file.includes('EXIF')&&!file.includes('XMP '))

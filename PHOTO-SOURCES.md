@@ -35,7 +35,6 @@ The host confirmed ownership of the following three photographs for this guide. 
 
 ## Nea Smyrni guide updates
 - nea-smyrni-grove.webp — Papatrexas, original upload 2006-09-12, released into the public domain by the author. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Grove_(Alsos)_of_NeaSmyrni,_Attica,_Greece.jpg). Original and licence record retained in PhotoLicenses/grove.jpg and grove.html. Resized and converted to WebP.
-- IMG_4183.jpeg also illustrates the Megalou Alexandrou card with a caption identifying the pictured stop as Agia Fotini.
 
 ## Panathenaic Stadium
 - kallimarmaro.webp — A6008E03-A7D7-4728-9A66-A2871D45F352.JPG — 2021-10-01 — Supplied by host for the Athens guide.
@@ -67,3 +66,13 @@ Originals and source records are archived in Attica-Photos/ and Attica-Photos/so
 - neos-kosmos-metro.webp — Neos Kosmos metro platforms © Argybz, 2023-02-17. https://commons.wikimedia.org/wiki/File:Neos_Kosmos_metro_platforms.jpg
 
 Both Argybz photos were resized to 480 px wide and converted to WebP under the original CC BY-SA 4.0 licence https://creativecommons.org/licenses/by-sa/4.0/. Originals and source pages are archived in PhotoLicenses/ under the same base names with .jpg and .html extensions.
+
+## Additional Commons photos
+
+Original JPGs and Commons pages are archived in PhotoLicenses/ under the WebP base names with .jpg and .html extensions. Copies were resized to 480 px and converted to WebP. The original terms apply to each copy. Food illustrations were photographed elsewhere and are labelled in cards and map popups.
+
+- national-archaeological-museum.webp — Facade of the National Archaeological Museum of Athens — Yair-haklai, 2024-04-23. https://commons.wikimedia.org/wiki/File:Facade_of_the_National_Archaeological_Museum_of_Athens.jpg — https://creativecommons.org/licenses/by-sa/4.0/
+- megalou-alexandrou.webp — Megalou Alexandrou tram stop — Argybz, 2023-03-02. https://commons.wikimedia.org/wiki/File:Megalou_Alexandrou_tram_stop.jpg — https://creativecommons.org/licenses/by-sa/4.0/
+- souvlaki.webp — Souvlaki and potato fries — Andrew Davidoff, 2008-07-05. https://commons.wikimedia.org/wiki/File:Souvlaki_and_potato_fries.jpg — https://creativecommons.org/licenses/by-sa/2.0/
+- taco.webp — Tacos Mexican Meal — VinaConstanze (Pixabay), 2016-08-24. https://commons.wikimedia.org/wiki/File:Tacos_Mexican_Meal.jpg — https://creativecommons.org/publicdomain/zero/1.0/
+- carbonara.webp — Spaghetti alla carbonara — Amin, 2018-04-05. https://commons.wikimedia.org/wiki/File:Spaghetti_alla_carbonara.jpg — https://creativecommons.org/licenses/by-sa/4.0/

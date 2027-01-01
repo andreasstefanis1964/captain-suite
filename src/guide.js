@@ -4,6 +4,11 @@ el:['Οδηγός','Από τη γειτονιά στη θάλασσα','Νέα 
 en:['Explore','From the neighbourhood to the sea','Nea Smyrni','Athens','Attica & beaches','on foot','by car','Directions','More places','Show fewer','Distances from the suite are approximate. For pedestrian areas and archaeological sites, driving distances are to a nearby access point.','km','Nea Smyrni takes its name from the refugees from Smyrna who settled here in the 1920s. Life still revolves around the square, from morning visits to the weekly market to late evenings at pavement cafés.','Follow Dionysiou Areopagitou from the Acropolis Museum to the Odeon of Herodes Atticus. For a second walk, start at Syntagma and head down Ermou Street to Monastiraki.','For a quick swim, head to Alimos. For a full day out, follow the coastal road to Vouliagmeni and continue to Cape Sounion. Schinias lies on a separate route in northeastern Attica.'],
 de:['Entdecken','Vom Viertel ans Meer','Nea Smyrni','Athen','Attika & Strände','zu Fuß','mit dem Auto','Route','Weitere Ziele','Weniger anzeigen','Die Entfernungen ab der Suite sind Richtwerte. Bei Fußgängerzonen und Ausgrabungsstätten endet die Autofahrt an einem Zugang in der Nähe.','km','Nea Smyrni verdankt seinen Namen den Flüchtlingen aus Smyrna, die sich hier in den 1920er-Jahren niederließen. Rund um den Platz spielt sich das Leben ab, vom morgendlichen Besuch auf dem Wochenmarkt bis zum Abend im Straßencafé.','Folgen Sie der Dionysiou Areopagitou vom Akropolismuseum bis zum Odeon des Herodes Atticus. Für einen zweiten Spaziergang geht es vom Syntagma-Platz über die Ermou-Straße nach Monastiraki.','Für ein kurzes Bad bietet sich Alimos an. Für einen Tagesausflug fahren Sie die Küste entlang über Vouliagmeni bis zum Kap Sounion. Schinias liegt auf einer anderen Route im Nordosten Attikas.']}
 export const hostPhotos={
+ nam:['national-archaeological-museum','Η πρόσοψη του Εθνικού Αρχαιολογικού Μουσείου της Αθήνας','Façade of the National Archaeological Museum in Athens','Fassade des Archäologischen Nationalmuseums in Athen'],
+ '4183':['megalou-alexandrou','Η στάση του τραμ Μεγάλου Αλεξάνδρου','Megalou Alexandrou tram stop','Tramhaltestelle Megalou Alexandrou'],
+ lefteris:['souvlaki','Σουβλάκια με πατάτες','Souvlaki skewers with fries','Souvlaki mit Pommes frites'],
+ amigos:['taco','Τάκο με λαχανικά και σάλσα','Taco with vegetables and salsa','Taco mit Gemüse und Salsa'],
+ pasteria:['carbonara','Σπαγγέτι καρμπονάρα','Spaghetti carbonara','Spaghetti Carbonara'],
  acrometro:['akropoli-metro','Η είσοδος του σταθμού Ακρόπολη στην οδό Μακρυγιάννη','Entrance to Acropoli metro station on Makrygianni Street','Eingang zur Metrostation Akropoli an der Makrygianni-Straße'],
  kosmos:['neos-kosmos-metro','Οι αποβάθρες του σταθμού Νέος Κόσμος','Platforms at Neos Kosmos metro station','Bahnsteige der Metrostation Neos Kosmos'],
  syntagma:['syntagma-metro','Πύλες εισιτηρίων και κυλιόμενες σκάλες στον σταθμό Συντάγματος του μετρό της Αθήνας','Ticket gates and escalators at Syntagma station on the Athens Metro','Ticketschranken und Rolltreppen in der Athener Metrostation Syntagma'],
@@ -65,6 +70,11 @@ const originals=[
 ]]
 export const guideTitle=l=>labels[l][0]
 const commonsPhotos={
+ nam:['Facade of the National Archaeological Museum of Athens','Yair-haklai','licenses/by-sa/4.0','CC BY-SA 4.0',480],
+ '4183':['Megalou Alexandrou tram stop','Argybz','licenses/by-sa/4.0','CC BY-SA 4.0',480],
+ lefteris:['Souvlaki and potato fries','Andrew Davidoff','licenses/by-sa/2.0','CC BY-SA 2.0',480],
+ amigos:['Tacos Mexican Meal','VinaConstanze (Pixabay)','publicdomain/zero/1.0','CC0 1.0',480],
+ pasteria:['Spaghetti alla carbonara','Amin','licenses/by-sa/4.0','CC BY-SA 4.0',480],
  acrometro:['Akropoli metro station entrance Makrygianni','Argybz','licenses/by-sa/4.0','CC BY-SA 4.0',480],
  kosmos:['Neos Kosmos metro platforms','Argybz','licenses/by-sa/4.0','CC BY-SA 4.0',480],
  syntagma:['DSC 3160 syntagma metro station july 2018','Rakoon','publicdomain/zero/1.0','CC0 1.0',640],
@@ -80,7 +90,10 @@ function creditFor(id,idx){
  const source='https://commons.wikimedia.org/wiki/File:'+encodeURI(title.replaceAll(' ','_'))+'.jpg'
  const attribution=label==='CC0 1.0'?['Φωτογραφία','Photo','Foto'][idx]+' ·':'©'
  const changes=['Σμίκρυνση και μετατροπή σε WebP','Resized and converted to WebP','Verkleinert und in WebP umgewandelt'][idx]
- return `<div class="photo-credit"><a href="${source}" target="_blank" rel="noopener noreferrer">${escapeText(id==='syntagma'?'Syntagma metro station':title)}</a> ${attribution} ${escapeText(author)} · <a href="https://creativecommons.org/${license}/" target="_blank" rel="noopener noreferrer">${label}</a> · ${changes} (${width} px)</div>`
+ const example=['lefteris','amigos','pasteria'].includes(id)
+  ? ['Ενδεικτικό πιάτο. Η φωτογραφία τραβήχτηκε αλλού.','Example dish photographed elsewhere.','Beispielgericht. Das Foto entstand an einem anderen Ort.'][idx]
+  : ''
+ return `<div class="photo-credit">${example?'<b>'+example+'</b><br>':''}<a href="${source}" target="_blank" rel="noopener noreferrer">${escapeText(id==='syntagma'?'Syntagma metro station':title)}</a> ${attribution} ${escapeText(author)} · <a href="https://creativecommons.org/${license}/" target="_blank" rel="noopener noreferrer">${label}</a> · ${changes} (${width} px)</div>`
 }
 const escapeText=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 export function guide(l,data){
@@ -130,8 +143,7 @@ export function guide(l,data){
  const badge=Number.isFinite(meters)&&meters>=0?`<span>≈ ${dist} · ${t[item.walking?5:6]}</span>`:''
  const url='https://www.google.com/maps/dir/?api=1&amp;origin=37.9433427,23.7205627&amp;destination='+encodeURIComponent(item.target||item.name)+'&amp;travelmode='+(item.walking?'walking':item.transit?'transit':'driving')
  const [lat,lon,tags]=pins[item.id]||['','','']
- const photo=hostPhotos[item.id==='4183'?'fotini':item.id]
- const caption=item.id==='4183'?['Στη φωτογραφία η στάση Αγίας Φωτεινής – Πλατεία','Photo of Agia Fotini tram stop by the square','Das Foto zeigt die Haltestelle Agia Fotini am Platz'][idx]:''
+ const photo=hostPhotos[item.id]
  const extraPhoto=hostPhotos[item.id+'-extra']
  const secondImage=extraPhoto?`<img src="/locations/${extraPhoto[0]}.webp" alt="${escapeText(extraPhoto[idx+1])}" loading="lazy" decoding="async">`:''
  const mapPhoto=hostPhotos[item.id+'-map']
@@ -139,7 +151,7 @@ export function guide(l,data){
  const urlImage=photo?'/locations/'+photo[0]+'.webp':'/postcards/'+item.id+'.svg'
  const credit=creditFor(item.id,idx)
  const visual=(photo||originals[i].some(row=>row[0]===item.id))?`<div><img src="${urlImage}" alt="${photo?escapeText(photo[idx+1]):''}" loading="lazy" decoding="async"${popup}>${secondImage}${badge}</div>`:''
- return `<article data-point="${lat},${lon}" data-tags="${tags}">${visual}${caption?'<div class="tram-caption">'+caption+'</div>':''}<h4>${name}</h4><p>${copy}</p><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${t[7]} — ${name}">${t[7]} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" class="locate" hidden aria-label="${m[9]} · ${name}">${short}</button>${credit}</article>`
+ return `<article data-point="${lat},${lon}" data-tags="${tags}">${visual}<h4>${name}</h4><p>${copy}</p><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${t[7]} — ${name}">${t[7]} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" class="locate" hidden aria-label="${m[9]} · ${name}">${short}</button>${credit}</article>`
  }).join('')}</div></section>`).join('')}
  </div></div>
  <p class="note">${t[10]} <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> · OSRM</p></section>`
