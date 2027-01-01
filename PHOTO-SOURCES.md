@@ -2,7 +2,7 @@
 
 The host confirmed ownership of the apartment photographs. The ten published WEBP files under public/img show the apartment and balconies. Offers use these same photos. The neighbourhood section uses the host’s view over Nea Smyrni Square.
 
-The 3 remaining guide illustrations are original SVG scenes in src/postcards.js. They contain no downloaded photographs or external resources. The previous location photographs and the neighbourhood square photo were withdrawn pending documentation of reuse rights. Do not restore them from an earlier deployment or CMS snapshot.
+The guide now uses photographs for all previously illustrated destinations. The fallback illustrations are original SVG scenes in src/postcards.js. They contain no downloaded photographs or external resources. The previous location photographs and the neighbourhood square photo were withdrawn pending documentation of reuse rights. Do not restore them from an earlier deployment or CMS snapshot.
 
 For new images keep the source, creator, date and written permission or commercial licence in the private project records before publication.
 
@@ -51,3 +51,11 @@ The host confirmed ownership of the following three photographs for this guide. 
 
 ## Alimos Beach
 - alimos-beach.webp — Alimos - panoramio (13), Mister No, 2014-05-05. https://commons.wikimedia.org/wiki/File:Alimos_-_panoramio_(13).jpg — CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ — resized and converted to WebP. Source and licence archived in PhotoLicenses/alimos.jpg and alimos.html.
+
+## Attica · Wikimedia Commons
+
+Originals and source records are archived in Attica-Photos/ and Attica-Photos/sources/. The following copies were resized to 640 px wide and converted to WebP. Each retains the original CC BY-SA 4.0 licence https://creativecommons.org/licenses/by-sa/4.0/ with attribution on the card and in the map popup.
+
+- astir.webp — Αστέρας Βουλιαγμένης — 2016-09-21 — Sunset at Astir Beach, Vouliagmeni, Athens, Greece © Vouliagmeni — https://commons.wikimedia.org/wiki/File:Sunset_at_Astir_Beach,_Vouliagmeni,_Athens,_Greece.jpg
+- lake.webp — Λίμνη Βουλιαγμένης — 2019-08-14 — Vouliagmeni lake © GeorgeBRAINiac — https://commons.wikimedia.org/wiki/File:Vouliagmeni_lake.jpg
+- schinias.webp — Παραλία Σχινιά — 2017-08-16 — Σχινιάς Αττικής 5 © Zirintsis — https://commons.wikimedia.org/wiki/File:%CE%A3%CF%87%CE%B9%CE%BD%CE%B9%CE%AC%CF%82_%CE%91%CF%84%CF%84%CE%B9%CE%BA%CE%AE%CF%82_5.jpg

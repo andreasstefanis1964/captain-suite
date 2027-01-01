@@ -6,6 +6,13 @@ for(const lang of ['el','en','de'])test('Guide pins and routes '+lang,()=>{
  const {result}=JSON.parse(readFileSync('preview-data/'+lang+'.json'))
  for(const data of [result,undefined]){
   const html=guide(lang,data)
+  for(const [id,author] of Object.entries({astir:'Vouliagmeni',lake:'GeorgeBRAINiac',schinias:'Zirintsis'})){
+   const card=html.split('</article>').find(c=>c.includes('/locations/'+id+'.webp'))
+   assert.ok(card?.includes('© '+author))
+   assert.ok(card.includes('https://commons.wikimedia.org/wiki/File:'))
+   assert.ok(card.includes('https://creativecommons.org/licenses/by-sa/4.0/'))
+   assert.ok(card.includes('640 px'))
+  }
   const points=[...html.matchAll(/data-point="([\d.]+),([\d.]+)" data-tags="([^"]+)"/g)]
   assert.match(html,/data-point="37\.9467197,23\.7151247" data-tags="transport"><div><img src="\/locations\/agia-fotini\.webp" alt="[^"]+"/)
   assert.match(html,/data-point="37\.942775,23\.71386" data-tags="transport"><div><img src="\/locations\/agia-fotini\.webp"[^>]*>.*?class="tram-caption">[^<]+/)
@@ -64,19 +71,19 @@ test('Guide uses approved local images even with stale CMS photos',async()=>{
   const html=render('en','',{},data)
   assert.doesNotMatch(html,/cdn\.sanity\.io|\/img\/guide\/|\/img\/17\.webp/)
   const ids=new Set(Array.from(html.matchAll(/src="\/postcards\/(\w+)\.svg"/g),m=>m[1]))
-  assert.equal(ids.size,3)
+  assert.equal(ids.size,0)
   assert.match(html,/data-point="37\.96845,23\.72852" data-tags="museum culture"><div><img src="\/locations\/acropolis-museum\.webp" alt="[^"]+"/)
   assert.ok(html.includes('src="/locations/national-gallery.webp" alt="'))
   assert.ok(html.includes('Alimos - panoramio (13)</a> © Mister No'))
   assert.ok(html.includes('https://creativecommons.org/licenses/by/3.0/'))
-  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri','glyfada','glyfada-tram','monastiraki-night','parliament-winter','lycabettus-sunset','athens-sunset','parthenon','zappeion','nea-smyrni-grove','kallimarmaro','saronic-gulf','lycabettus-hill','herodeion','snfcc','ermou','syntagma','monastiraki-square','alimos-beach','national-gallery','acropolis-museum']){
+  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri','glyfada','glyfada-tram','monastiraki-night','parliament-winter','lycabettus-sunset','athens-sunset','parthenon','zappeion','nea-smyrni-grove','kallimarmaro','saronic-gulf','lycabettus-hill','herodeion','snfcc','ermou','syntagma','monastiraki-square','alimos-beach','national-gallery','acropolis-museum','astir','lake','schinias']){
    const path='/locations/'+name+'.webp'
    assert.equal(html.split(path).length,name==='agia-fotini'?3:2)
    const file=readFileSync('public'+path)
    assert.equal(file.toString('ascii',8,12),'WEBP')
    assert.ok(!file.includes('EXIF')&&!file.includes('XMP '))
   }
-  for(const id of ids){
+  for(const id of ['astir','lake','schinias']){
    const svg=postcard(id)
    assert.match(svg,/^<svg .*<\/svg>$/)
    assert.doesNotMatch(svg,/undefined|NaN|<image|<script/)

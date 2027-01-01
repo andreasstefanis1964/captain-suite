@@ -4,6 +4,9 @@ el:['Οδηγός','Από τη γειτονιά στη θάλασσα','Νέα 
 en:['Explore','From the neighbourhood to the sea','Nea Smyrni','Athens','Attica & beaches','on foot','by car','Directions','More places','Show fewer','Distances from the suite are approximate. For pedestrian areas and archaeological sites, driving distances are to a nearby access point.','km','Nea Smyrni takes its name from the refugees from Smyrna who settled here in the 1920s. Life still revolves around the square, from morning visits to the weekly market to late evenings at pavement cafés.','Follow Dionysiou Areopagitou from the Acropolis Museum to the Odeon of Herodes Atticus. For a second walk, start at Syntagma and head down Ermou Street to Monastiraki.','For a quick swim, head to Alimos. For a full day out, follow the coastal road to Vouliagmeni and continue to Cape Sounion. Schinias lies on a separate route in northeastern Attica.'],
 de:['Entdecken','Vom Viertel ans Meer','Nea Smyrni','Athen','Attika & Strände','zu Fuß','mit dem Auto','Route','Weitere Ziele','Weniger anzeigen','Die Entfernungen ab der Suite sind Richtwerte. Bei Fußgängerzonen und Ausgrabungsstätten endet die Autofahrt an einem Zugang in der Nähe.','km','Nea Smyrni verdankt seinen Namen den Flüchtlingen aus Smyrna, die sich hier in den 1920er-Jahren niederließen. Rund um den Platz spielt sich das Leben ab, vom morgendlichen Besuch auf dem Wochenmarkt bis zum Abend im Straßencafé.','Folgen Sie der Dionysiou Areopagitou vom Akropolismuseum bis zum Odeon des Herodes Atticus. Für einen zweiten Spaziergang geht es vom Syntagma-Platz über die Ermou-Straße nach Monastiraki.','Für ein kurzes Bad bietet sich Alimos an. Für einen Tagesausflug fahren Sie die Küste entlang über Vouliagmeni bis zum Kap Sounion. Schinias liegt auf einer anderen Route im Nordosten Attikas.']}
 export const hostPhotos={
+ astir:['astir','Ομπρέλες και ξαπλώστρες στον Αστέρα Βουλιαγμένης το ηλιοβασίλεμα','Parasols and sun loungers at Astir Beach at sunset','Sonnenschirme und Liegen am Astir Beach bei Sonnenuntergang'],
+ lake:['lake','Τα γαλαζοπράσινα νερά και οι βράχοι της Λίμνης Βουλιαγμένης','Turquoise water and cliffs at Lake Vouliagmeni','Türkisfarbenes Wasser und Felswände am Vouliagmeni-See'],
+ schinias:['schinias','Η αμμουδιά του Σχινιά με τα πεύκα δίπλα στη θάλασσα','Pine trees along the sandy beach at Schinias','Pinien am Sandstrand von Schinias'],
  '6503':['acropolis-museum','Η γυάλινη πρόσοψη και η είσοδος του Μουσείου Ακρόπολης','The glass façade and entrance of the Acropolis Museum','Glasfassade und Eingang des Akropolismuseums'],
  '79':['national-gallery','Η φωτισμένη είσοδος της Εθνικής Πινακοθήκης το σούρουπο','The illuminated entrance to the National Gallery at dusk','Der beleuchtete Eingang der Nationalgalerie in der Abenddämmerung'],
  alimos:['alimos-beach','Ομπρέλες και ναυαγοσωστικός πύργος στην Ακτή του Ήλιου','Parasols and a lifeguard tower at Akti tou Iliou','Sonnenschirme und Rettungsturm am Strand Akti tou Iliou'],
@@ -58,6 +61,21 @@ const originals=[
 ['sounio',69.5,'Temple of Poseidon Cape Sounion','Σούνιο · Ναός του Ποσειδώνα|Κλείστε τη μέρα με θέα στο Αιγαίο από το ακρωτήρι. Ελέγξτε την ώρα τελευταίας εισόδου στον ναό.','Cape Sounion · Temple of Poseidon|End the day with views over the Aegean from the cape. Check the last admission time for the temple.','Kap Sounion · Poseidontempel|Lassen Sie den Tag mit Blick auf die Ägäis ausklingen. Beachten Sie die letzte Einlasszeit zum Tempel.']
 ]]
 export const guideTitle=l=>labels[l][0]
+const commonsPhotos={
+ astir:['Sunset at Astir Beach, Vouliagmeni, Athens, Greece','Vouliagmeni'],
+ lake:['Vouliagmeni lake','GeorgeBRAINiac'],
+ schinias:['Σχινιάς Αττικής 5','Zirintsis'],
+ alimos:['Alimos - panoramio (13)','Mister No']
+}
+function creditFor(id,idx){
+ const details=commonsPhotos[id]
+ if(!details)return ''
+ const [title,author]=details
+ const source='https://commons.wikimedia.org/wiki/File:'+encodeURI(title.replaceAll(' ','_'))+'.jpg'
+ const [license,label,width]=id==='alimos'?['by/3.0','CC BY 3.0',720]:['by-sa/4.0','CC BY-SA 4.0',640]
+ const changes=['Σμίκρυνση και μετατροπή σε WebP','Resized and converted to WebP','Verkleinert und in WebP umgewandelt'][idx]
+ return `<div class="photo-credit"><a href="${source}" target="_blank" rel="noopener noreferrer">${escapeText(title)}</a> © ${escapeText(author)} · <a href="https://creativecommons.org/licenses/${license}/" target="_blank" rel="noopener noreferrer">${label}</a> · ${changes} (${width} px)</div>`
+}
 const escapeText=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 export function guide(l,data){
  const t=[...labels[l]],n=['el','en','de'].indexOf(l)+3
@@ -113,7 +131,7 @@ export function guide(l,data){
  const mapPhoto=hostPhotos[item.id+'-map']
  const popup=mapPhoto?` data-popup-src="/locations/${mapPhoto[0]}.webp" data-popup-alt="${escapeText(mapPhoto[idx+1])}"`:''
  const urlImage=photo?'/locations/'+photo[0]+'.webp':'/postcards/'+item.id+'.svg'
- const credit=item.id==='alimos'?'<div class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Alimos_-_panoramio_(13).jpg" target="_blank" rel="noopener noreferrer">Alimos - panoramio (13)</a> © Mister No · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> · 720 px WebP</div>':''
+ const credit=creditFor(item.id,idx)
  const visual=(photo||originals[i].some(row=>row[0]===item.id))?`<div><img src="${urlImage}" alt="${photo?escapeText(photo[idx+1]):''}" loading="lazy" decoding="async"${popup}>${secondImage}${badge}</div>`:''
  return `<article data-point="${lat},${lon}" data-tags="${tags}">${visual}${caption?'<div class="tram-caption">'+caption+'</div>':''}<h4>${name}</h4><p>${copy}</p><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${t[7]} — ${name}">${t[7]} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" class="locate" hidden aria-label="${m[9]} · ${name}">${short}</button>${credit}</article>`
  }).join('')}</div></section>`).join('')}
