@@ -4,6 +4,7 @@ el:['Οδηγός','Από τη γειτονιά στη θάλασσα','Νέα 
 en:['Explore','From the neighbourhood to the sea','Nea Smyrni','Athens','Attica & beaches','on foot','by car','Directions','More places','Show fewer','Distances from the suite are approximate. For pedestrian areas and archaeological sites, driving distances are to a nearby access point.','km','Nea Smyrni takes its name from the refugees from Smyrna who settled here in the 1920s. Life still revolves around the square, from morning visits to the weekly market to late evenings at pavement cafés.','Follow Dionysiou Areopagitou from the Acropolis Museum to the Odeon of Herodes Atticus. For a second walk, start at Syntagma and head down Ermou Street to Monastiraki.','For a quick swim, head to Alimos. For a full day out, follow the coastal road to Vouliagmeni and continue to Cape Sounion. Schinias lies on a separate route in northeastern Attica.'],
 de:['Entdecken','Vom Viertel ans Meer','Nea Smyrni','Athen','Attika & Strände','zu Fuß','mit dem Auto','Route','Weitere Ziele','Weniger anzeigen','Die Entfernungen ab der Suite sind Richtwerte. Bei Fußgängerzonen und Ausgrabungsstätten endet die Autofahrt an einem Zugang in der Nähe.','km','Nea Smyrni verdankt seinen Namen den Flüchtlingen aus Smyrna, die sich hier in den 1920er-Jahren niederließen. Rund um den Platz spielt sich das Leben ab, vom morgendlichen Besuch auf dem Wochenmarkt bis zum Abend im Straßencafé.','Folgen Sie der Dionysiou Areopagitou vom Akropolismuseum bis zum Odeon des Herodes Atticus. Für einen zweiten Spaziergang geht es vom Syntagma-Platz über die Ermou-Straße nach Monastiraki.','Für ein kurzes Bad bietet sich Alimos an. Für einen Tagesausflug fahren Sie die Küste entlang über Vouliagmeni bis zum Kap Sounion. Schinias liegt auf einer anderen Route im Nordosten Attikas.']}
 export const hostPhotos={
+ syntagma:['syntagma-metro','Πύλες εισιτηρίων και κυλιόμενες σκάλες στον σταθμό Συντάγματος του μετρό της Αθήνας','Ticket gates and escalators at Syntagma station on the Athens Metro','Ticketschranken und Rolltreppen in der Athener Metrostation Syntagma'],
  astir:['astir','Ομπρέλες και ξαπλώστρες στον Αστέρα Βουλιαγμένης το ηλιοβασίλεμα','Parasols and sun loungers at Astir Beach at sunset','Sonnenschirme und Liegen am Astir Beach bei Sonnenuntergang'],
  lake:['lake','Τα γαλαζοπράσινα νερά και οι βράχοι της Λίμνης Βουλιαγμένης','Turquoise water and cliffs at Lake Vouliagmeni','Türkisfarbenes Wasser und Felswände am Vouliagmeni-See'],
  schinias:['schinias','Η αμμουδιά του Σχινιά με τα πεύκα δίπλα στη θάλασσα','Pine trees along the sandy beach at Schinias','Pinien am Sandstrand von Schinias'],
@@ -62,19 +63,20 @@ const originals=[
 ]]
 export const guideTitle=l=>labels[l][0]
 const commonsPhotos={
+ syntagma:['DSC 3160 syntagma metro station july 2018','Rakoon','publicdomain/zero/1.0','CC0 1.0',640],
  astir:['Sunset at Astir Beach, Vouliagmeni, Athens, Greece','Vouliagmeni'],
  lake:['Vouliagmeni lake','GeorgeBRAINiac'],
  schinias:['Σχινιάς Αττικής 5','Zirintsis'],
- alimos:['Alimos - panoramio (13)','Mister No']
+ alimos:['Alimos - panoramio (13)','Mister No','licenses/by/3.0','CC BY 3.0',720]
 }
 function creditFor(id,idx){
  const details=commonsPhotos[id]
  if(!details)return ''
- const [title,author]=details
+ const [title,author,license='licenses/by-sa/4.0',label='CC BY-SA 4.0',width=640]=details
  const source='https://commons.wikimedia.org/wiki/File:'+encodeURI(title.replaceAll(' ','_'))+'.jpg'
- const [license,label,width]=id==='alimos'?['by/3.0','CC BY 3.0',720]:['by-sa/4.0','CC BY-SA 4.0',640]
+ const attribution=label==='CC0 1.0'?['Φωτογραφία','Photo','Foto'][idx]+' ·':'©'
  const changes=['Σμίκρυνση και μετατροπή σε WebP','Resized and converted to WebP','Verkleinert und in WebP umgewandelt'][idx]
- return `<div class="photo-credit"><a href="${source}" target="_blank" rel="noopener noreferrer">${escapeText(title)}</a> © ${escapeText(author)} · <a href="https://creativecommons.org/licenses/${license}/" target="_blank" rel="noopener noreferrer">${label}</a> · ${changes} (${width} px)</div>`
+ return `<div class="photo-credit"><a href="${source}" target="_blank" rel="noopener noreferrer">${escapeText(id==='syntagma'?'Syntagma metro station':title)}</a> ${attribution} ${escapeText(author)} · <a href="https://creativecommons.org/${license}/" target="_blank" rel="noopener noreferrer">${label}</a> · ${changes} (${width} px)</div>`
 }
 const escapeText=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 export function guide(l,data){

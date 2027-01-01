@@ -59,3 +59,6 @@ Originals and source records are archived in Attica-Photos/ and Attica-Photos/so
 - astir.webp — Αστέρας Βουλιαγμένης — 2016-09-21 — Sunset at Astir Beach, Vouliagmeni, Athens, Greece © Vouliagmeni — https://commons.wikimedia.org/wiki/File:Sunset_at_Astir_Beach,_Vouliagmeni,_Athens,_Greece.jpg
 - lake.webp — Λίμνη Βουλιαγμένης — 2019-08-14 — Vouliagmeni lake © GeorgeBRAINiac — https://commons.wikimedia.org/wiki/File:Vouliagmeni_lake.jpg
 - schinias.webp — Παραλία Σχινιά — 2017-08-16 — Σχινιάς Αττικής 5 © Zirintsis — https://commons.wikimedia.org/wiki/File:%CE%A3%CF%87%CE%B9%CE%BD%CE%B9%CE%AC%CF%82_%CE%91%CF%84%CF%84%CE%B9%CE%BA%CE%AE%CF%82_5.jpg
+
+## Athens Metro · Wikimedia Commons
+- syntagma-metro.webp — Syntagma metro station, Rakoon, 2018-07-29. https://commons.wikimedia.org/wiki/File:DSC_3160_syntagma_metro_station_july_2018.jpg — CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ — resized to 640 px and converted to WebP. Original and source page archived in PhotoLicenses/syntagma-metro.jpg and syntagma-metro.html.
