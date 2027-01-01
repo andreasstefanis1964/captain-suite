@@ -4,6 +4,8 @@ el:['Οδηγός','Από τη γειτονιά στη θάλασσα','Νέα 
 en:['Explore','From the neighbourhood to the sea','Nea Smyrni','Athens','Attica & beaches','on foot','by car','Directions','More places','Show fewer','Distances from the suite are approximate. For pedestrian areas and archaeological sites, driving distances are to a nearby access point.','km','Nea Smyrni takes its name from the refugees from Smyrna who settled here in the 1920s. Life still revolves around the square, from morning visits to the weekly market to late evenings at pavement cafés.','Follow Dionysiou Areopagitou from the Acropolis Museum to the Odeon of Herodes Atticus. For a second walk, start at Syntagma and head down Ermou Street to Monastiraki.','For a quick swim, head to Alimos. For a full day out, follow the coastal road to Vouliagmeni and continue to Cape Sounion. Schinias lies on a separate route in northeastern Attica.'],
 de:['Entdecken','Vom Viertel ans Meer','Nea Smyrni','Athen','Attika & Strände','zu Fuß','mit dem Auto','Route','Weitere Ziele','Weniger anzeigen','Die Entfernungen ab der Suite sind Richtwerte. Bei Fußgängerzonen und Ausgrabungsstätten endet die Autofahrt an einem Zugang in der Nähe.','km','Nea Smyrni verdankt seinen Namen den Flüchtlingen aus Smyrna, die sich hier in den 1920er-Jahren niederließen. Rund um den Platz spielt sich das Leben ab, vom morgendlichen Besuch auf dem Wochenmarkt bis zum Abend im Straßencafé.','Folgen Sie der Dionysiou Areopagitou vom Akropolismuseum bis zum Odeon des Herodes Atticus. Für einen zweiten Spaziergang geht es vom Syntagma-Platz über die Ermou-Straße nach Monastiraki.','Für ein kurzes Bad bietet sich Alimos an. Für einen Tagesausflug fahren Sie die Küste entlang über Vouliagmeni bis zum Kap Sounion. Schinias liegt auf einer anderen Route im Nordosten Attikas.']}
 export const hostPhotos={
+ acrometro:['akropoli-metro','Η είσοδος του σταθμού Ακρόπολη στην οδό Μακρυγιάννη','Entrance to Acropoli metro station on Makrygianni Street','Eingang zur Metrostation Akropoli an der Makrygianni-Straße'],
+ kosmos:['neos-kosmos-metro','Οι αποβάθρες του σταθμού Νέος Κόσμος','Platforms at Neos Kosmos metro station','Bahnsteige der Metrostation Neos Kosmos'],
  syntagma:['syntagma-metro','Πύλες εισιτηρίων και κυλιόμενες σκάλες στον σταθμό Συντάγματος του μετρό της Αθήνας','Ticket gates and escalators at Syntagma station on the Athens Metro','Ticketschranken und Rolltreppen in der Athener Metrostation Syntagma'],
  astir:['astir','Ομπρέλες και ξαπλώστρες στον Αστέρα Βουλιαγμένης το ηλιοβασίλεμα','Parasols and sun loungers at Astir Beach at sunset','Sonnenschirme und Liegen am Astir Beach bei Sonnenuntergang'],
  lake:['lake','Τα γαλαζοπράσινα νερά και οι βράχοι της Λίμνης Βουλιαγμένης','Turquoise water and cliffs at Lake Vouliagmeni','Türkisfarbenes Wasser und Felswände am Vouliagmeni-See'],
@@ -63,6 +65,8 @@ const originals=[
 ]]
 export const guideTitle=l=>labels[l][0]
 const commonsPhotos={
+ acrometro:['Akropoli metro station entrance Makrygianni','Argybz','licenses/by-sa/4.0','CC BY-SA 4.0',480],
+ kosmos:['Neos Kosmos metro platforms','Argybz','licenses/by-sa/4.0','CC BY-SA 4.0',480],
  syntagma:['DSC 3160 syntagma metro station july 2018','Rakoon','publicdomain/zero/1.0','CC0 1.0',640],
  astir:['Sunset at Astir Beach, Vouliagmeni, Athens, Greece','Vouliagmeni'],
  lake:['Vouliagmeni lake','GeorgeBRAINiac'],

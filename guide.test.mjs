@@ -6,6 +6,16 @@ for(const lang of ['el','en','de'])test('Guide pins and routes '+lang,()=>{
  const {result}=JSON.parse(readFileSync('preview-data/'+lang+'.json'))
  for(const data of [result,undefined]){
   const html=guide(lang,data)
+  for(const [point,file,source] of [
+   ['37.9688593,23.7295312','akropoli-metro','Akropoli_metro_station_entrance_Makrygianni.jpg'],
+   ['37.9576705,23.7283724','neos-kosmos-metro','Neos_Kosmos_metro_platforms.jpg']
+  ]){
+   const station=html.split('</article>').find(c=>c.includes('data-point="'+point+'"'))
+   assert.ok(station.includes('/locations/'+file+'.webp'))
+   assert.ok(station.includes('https://commons.wikimedia.org/wiki/File:'+source))
+   assert.ok(station.includes('© Argybz') && station.includes('https://creativecommons.org/licenses/by-sa/4.0/'))
+   assert.ok(station.includes('travelmode=transit') && station.includes('480 px'))
+  }
   const metro=html.split('</article>').find(c=>c.includes('data-point="37.9754953,23.7356676"'))
   assert.ok(metro.includes('/locations/syntagma-metro.webp'))
   assert.ok(metro.includes('https://commons.wikimedia.org/wiki/File:DSC_3160_syntagma_metro_station_july_2018.jpg'))
@@ -80,7 +90,7 @@ test('Guide uses approved local images even with stale CMS photos',async()=>{
   assert.ok(html.includes('src="/locations/national-gallery.webp" alt="'))
   assert.ok(html.includes('Alimos - panoramio (13)</a> © Mister No'))
   assert.ok(html.includes('https://creativecommons.org/licenses/by/3.0/'))
-  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri','glyfada','glyfada-tram','monastiraki-night','parliament-winter','lycabettus-sunset','athens-sunset','parthenon','zappeion','nea-smyrni-grove','kallimarmaro','saronic-gulf','lycabettus-hill','herodeion','snfcc','ermou','syntagma','monastiraki-square','alimos-beach','national-gallery','acropolis-museum','syntagma-metro','astir','lake','schinias']){
+  for(const name of ['academy','acropolis','sounio','nea-smyrni','fountain','agia-fotini','monastiraki','plaka','kavouri','glyfada','glyfada-tram','monastiraki-night','parliament-winter','lycabettus-sunset','athens-sunset','parthenon','zappeion','nea-smyrni-grove','kallimarmaro','saronic-gulf','lycabettus-hill','herodeion','snfcc','ermou','syntagma','monastiraki-square','alimos-beach','national-gallery','acropolis-museum','syntagma-metro','akropoli-metro','neos-kosmos-metro','astir','lake','schinias']){
    const path='/locations/'+name+'.webp'
    assert.equal(html.split(path).length,name==='agia-fotini'?3:2)
    const file=readFileSync('public'+path)

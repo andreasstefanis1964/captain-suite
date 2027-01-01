@@ -62,3 +62,8 @@ Originals and source records are archived in Attica-Photos/ and Attica-Photos/so
 
 ## Athens Metro · Wikimedia Commons
 - syntagma-metro.webp — Syntagma metro station, Rakoon, 2018-07-29. https://commons.wikimedia.org/wiki/File:DSC_3160_syntagma_metro_station_july_2018.jpg — CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ — resized to 640 px and converted to WebP. Original and source page archived in PhotoLicenses/syntagma-metro.jpg and syntagma-metro.html.
+
+- akropoli-metro.webp — Akropoli metro station entrance Makrygianni © Argybz, 2023-02-17 (replacement photograph). https://commons.wikimedia.org/wiki/File:Akropoli_metro_station_entrance_Makrygianni.jpg
+- neos-kosmos-metro.webp — Neos Kosmos metro platforms © Argybz, 2023-02-17. https://commons.wikimedia.org/wiki/File:Neos_Kosmos_metro_platforms.jpg
+
+Both Argybz photos were resized to 480 px wide and converted to WebP under the original CC BY-SA 4.0 licence https://creativecommons.org/licenses/by-sa/4.0/. Originals and source pages are archived in PhotoLicenses/ under the same base names with .jpg and .html extensions.
